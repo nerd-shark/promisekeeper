@@ -1,0 +1,22 @@
+[package]
+name = "promisekeeper"
+description = "Part 7: shared promise store (Arc<RwLock<>>), one task per promise, and mpsc status updates"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+uuid.workspace = true
+thiserror.workspace = true
+# Part 7 adds `sync` for RwLock and mpsc. `time` carries over from Part 6
+# for `run_agent_task` and the async retry driver.
+tokio = { workspace = true, features = ["time", "sync"] }
+
+[dev-dependencies]
+# Tests need a runtime to execute async fns on. `rt` and `macros` supply
+# `#[tokio::test]`; `time` and `test-util` add the virtual clock
+# (`start_paused`) so timer-dependent tests run in zero wall time.
+# `sync` is needed here too: the new engine tests create an `Engine`, which
+# holds an `Arc<RwLock<PromiseStore>>`, and `RwLock::write().await` needs the
+# runtime to poll it.
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync", "test-util"] }

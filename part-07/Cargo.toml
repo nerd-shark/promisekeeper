@@ -1,0 +1,34 @@
+# Part 7: the cargo workspace, adding one new feature group: tokio::sync.
+#
+# Parts 1-6 had no shared state across tasks. Each spawned task owned its own
+# `Promise`, so the `concurrent` demo in Part 6 required no synchronization.
+# Part 7 replaces that with the real engine: one shared promise store, one
+# spawned task per in-flight promise, and an mpsc channel feeding a live view.
+#
+# The only new dependency is `sync` in the tokio feature set, which unlocks:
+#   - `tokio::sync::RwLock` for the shared promise store (many readers, one
+#     writer, the right concurrency primitive for the access pattern here)
+#   - `tokio::sync::mpsc` for the status channel (the promises report what
+#     happened; a watcher reads those updates without touching the store)
+#
+# `Arc` is in `std::sync`, not a crate: no new external dependency there.
+# The thiserror / anyhow split from Part 4 still holds. Everything from
+# Parts 4-6 (typed errors, retry policy, async agent task) carries over
+# unchanged; Part 7 adds the layer *on top* of those.
+[workspace]
+resolver = "2"
+members = ["promisekeeper", "pk"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+uuid = { version = "1", features = ["v4"] }
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+anyhow = "1"
+# Part 7 adds the `sync` feature for Arc<RwLock<...>> and mpsc channels.
+# `rt-multi-thread`, `macros`, and `time` carry over from Part 6 unchanged.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }

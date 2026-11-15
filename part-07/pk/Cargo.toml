@@ -1,0 +1,22 @@
+[package]
+name = "pk"
+description = "Part 7: pk CLI with the concurrent engine and the watch command"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pk"
+path = "src/main.rs"
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+clap.workspace = true
+anyhow.workspace = true
+# `sync` is new in Part 7: the binary spawns the engine, which holds an
+# Arc<RwLock<PromiseStore>>. `rt-multi-thread`, `macros`, and `time` carry
+# over from Part 6.
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync", "test-util"] }
