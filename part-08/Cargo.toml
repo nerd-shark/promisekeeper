@@ -1,0 +1,34 @@
+# Part 8: timeouts and cancellation.
+#
+# Part 7 gave us one shared promise store and one spawned task per promise.
+# That engine has no concept of time limits: a task that never returns a
+# result keeps its promise in `Running` forever, leaking a JoinHandle and an
+# mpsc slot. Part 8 fixes that with two complementary mechanisms:
+#
+#   1. tokio::select! inside each task races agent work against a deadline;
+#      when the deadline fires, the task marks the promise `TimedOut` and exits.
+#
+#   2. A reaper task scans the shared store periodically and forces any
+#      `Running` promise whose stored deadline has passed into `TimedOut`.
+#      This is the safety net: it fires for promises whose task panicked, was
+#      dropped, or simply had no per-task deadline.
+#
+# No new external crate is needed. `oneshot` (for the cancellation signal)
+# lives in `tokio::sync`, which we already enable in Part 7.
+[workspace]
+resolver = "2"
+members = ["promisekeeper", "pk"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+uuid = { version = "1", features = ["v4"] }
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+anyhow = "1"
+# `sync` enables Arc<RwLock<>>, mpsc, and oneshot — all used in Part 8.
+# `rt-multi-thread`, `macros`, and `time` carry over from Part 7 unchanged.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }

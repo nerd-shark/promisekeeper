@@ -1,0 +1,19 @@
+[package]
+name = "pk"
+description = "Part 8: pk CLI with deadline enforcement, reaper, and cancel command"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pk"
+path = "src/main.rs"
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+clap.workspace = true
+anyhow.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync", "test-util"] }

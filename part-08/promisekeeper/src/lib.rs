@@ -1,0 +1,1264 @@
+//! PromiseKeeper's domain library.
+//!
+//! **What Part 8 adds on top of Part 7**
+//!
+//! Part 7 introduced the concurrent engine: one `Arc<RwLock<PromiseStore>>`,
+//! one spawned task per promise, and an `mpsc` channel for live status updates.
+//! That engine had no concept of time. A promise in `Running` could stay there
+//! forever if the simulated agent never returned — leaking a `JoinHandle`, an
+//! `mpsc` slot, and a row in the shared store.
+//!
+//! Part 8 adds two complementary timeout mechanisms:
+//!
+//! 1. **Per-task deadline via [`tokio::select!`]**: each spawned task races its
+//!    agent work against a timer. When the timer fires first, the task marks
+//!    the promise [`PromiseState::TimedOut`] and exits cleanly.
+//!
+//! 2. **External reaper**: a background task scans the store periodically and
+//!    transitions any `Running` promise whose stored deadline has passed to
+//!    `TimedOut`. This is the safety net for promises whose task panicked,
+//!    was dropped, or had no per-task deadline.
+//!
+//! Part 8 also adds **cooperative cancellation**: the engine holds a
+//! [`tokio::sync::oneshot::Sender`] for each in-flight promise. Calling
+//! [`Engine::cancel`] sends the signal; the task's `select!` picks up the
+//! cancellation branch and marks the promise [`PromiseState::Cancelled`].
+//!
+//! **The key design rule carried forward from Part 7**: every lock guard is
+//! scoped to a `{}` block with no `.await` inside. Part 8 adds a second
+//! requirement: when `select!` picks a branch, the other branches are
+//! *dropped*. Any partial work in a dropped branch is simply gone. This is
+//! Rust async's cancellation model — not a problem if the dropped work held
+//! no locks and sent no messages.
+//!
+//! **Cancellation safety** (the subtle part): a future is *cancellation-safe*
+//! if dropping it at any `.await` point leaves no inconsistency. `sleep` is
+//! safe (it only tracks a timer). `RwLock::write().await` is safe (the lock is
+//! not held while the future is pending). `mpsc::Sender::send().await` is NOT
+//! safe if you need a "sent exactly once" guarantee — the message might be in
+//! flight when the branch is dropped. Part 8 avoids this by never holding a
+//! lock or sending over the channel from inside a `select!` condition; all
+//! state mutations happen in the branch *bodies*, which run to completion after
+//! `select!` picks a winner.
+
+use std::collections::HashMap;
+use std::fmt;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use tokio::sync::{mpsc, oneshot, RwLock};
+use tokio::task::JoinHandle;
+use uuid::Uuid;
+
+// ---------------------------------------------------------------------------
+// Parts 2-7 carryover: identifiers, typed errors, the promise, track,
+// reliability policy (Rng, BackoffStrategy, Jitter, RetryPolicy, BoundedQueue),
+// AgentTask, run_agent_task, and run_with_retry_async.
+//
+// Two additions to PromiseState (Part 8):
+//   - TimedOut: the per-task deadline fired before the agent finished.
+//   - Cancelled: an explicit cancel was requested via Engine::cancel.
+//
+// Two additions to Promise (Part 8):
+//   - running_since: set by start(); the reaper uses this to check is_overdue.
+//   - deadline: optional; set by Engine when submit_with_deadline is called.
+//     with_deadline() is the builder method.
+// ---------------------------------------------------------------------------
+
+/// A typed identifier for a promise.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct PromiseId(Uuid);
+
+impl PromiseId {
+    pub fn new() -> Self {
+        PromiseId(Uuid::new_v4())
+    }
+}
+
+impl Default for PromiseId {
+    fn default() -> Self {
+        PromiseId::new()
+    }
+}
+
+impl fmt::Display for PromiseId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+/// A typed identifier for an agent.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct AgentId(String);
+
+impl AgentId {
+    pub fn new(name: impl Into<String>) -> Self {
+        AgentId(name.into())
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for AgentId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+/// Everything that can go wrong while PromiseKeeper tries to keep a promise.
+#[derive(Debug, thiserror::Error, Clone, PartialEq, Eq)]
+pub enum PromiseError {
+    #[error("agent '{agent}' timed out after {waited_secs}s")]
+    AgentTimeout { agent: AgentId, waited_secs: u64 },
+
+    #[error("tool '{tool}' failed: {reason}")]
+    ToolFailed { tool: String, reason: String },
+
+    #[error("invalid task: {0}")]
+    InvalidTask(InvalidTask),
+
+    #[error("rate limited by upstream; retry after {retry_after_secs}s")]
+    RateLimited { retry_after_secs: u64 },
+
+    #[error("submission queue is full (capacity {capacity}); try again later")]
+    QueueFull { capacity: usize },
+}
+
+impl PromiseError {
+    pub fn tool_failed(tool: impl Into<String>, reason: impl Into<String>) -> Self {
+        PromiseError::ToolFailed {
+            tool: tool.into(),
+            reason: reason.into(),
+        }
+    }
+
+    pub fn is_retryable(&self) -> bool {
+        match self {
+            PromiseError::AgentTimeout { .. } => true,
+            PromiseError::RateLimited { .. } => true,
+            PromiseError::ToolFailed { .. } => true,
+            PromiseError::InvalidTask(_) => false,
+            PromiseError::QueueFull { .. } => false,
+        }
+    }
+
+    pub fn server_retry_after(&self) -> Option<Duration> {
+        match self {
+            PromiseError::RateLimited { retry_after_secs } => {
+                Some(Duration::from_secs(*retry_after_secs))
+            }
+            _ => None,
+        }
+    }
+}
+
+/// Why a task was rejected before any agent ran.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InvalidTask {
+    Empty,
+    TooLong { limit: usize },
+}
+
+impl fmt::Display for InvalidTask {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            InvalidTask::Empty => write!(f, "task text must not be empty"),
+            InvalidTask::TooLong { limit } => {
+                write!(f, "task text exceeds the {limit}-character limit")
+            }
+        }
+    }
+}
+
+/// Where a promise is in its lifecycle.
+///
+/// Part 8 adds two terminal states: `TimedOut` (the deadline elapsed before the
+/// agent finished) and `Cancelled` (an explicit cancel was requested). Part 9
+/// turns all six states and the transitions between them into a compiler-enforced
+/// state machine where invalid transitions are type errors, not runtime panics.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PromiseState {
+    Pending,
+    Running,
+    Resolved(String),
+    Failed(PromiseError),
+    /// Part 8: the task's deadline elapsed before the agent produced a result.
+    /// Either the per-task `select!` fired its timer branch, or the reaper
+    /// detected this promise as overdue and forced the transition.
+    TimedOut,
+    /// Part 8: an explicit cancel was sent via [`Engine::cancel`]. The task's
+    /// `select!` picked the cancellation branch and exited cleanly.
+    Cancelled,
+}
+
+impl fmt::Display for PromiseState {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            PromiseState::Pending => write!(f, "pending"),
+            PromiseState::Running => write!(f, "running"),
+            PromiseState::Resolved(result) => write!(f, "resolved: {result}"),
+            PromiseState::Failed(err) => write!(f, "failed: {err}"),
+            PromiseState::TimedOut => write!(f, "timed out"),
+            PromiseState::Cancelled => write!(f, "cancelled"),
+        }
+    }
+}
+
+/// An agent task the engine is tracking.
+///
+/// Part 8 adds two fields:
+/// - `running_since`: set by `start()`; the reaper uses `is_overdue()` to
+///   compare `running_since.elapsed()` against `deadline`.
+/// - `deadline`: set by `with_deadline()`; the engine stores this so the
+///   reaper can check it without needing the per-task timer.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Promise {
+    id: PromiseId,
+    agent: AgentId,
+    task: String,
+    state: PromiseState,
+    /// Part 8: set when start() is called; used by the reaper to detect overdue promises.
+    running_since: Option<Instant>,
+    /// Part 8: how long this promise is allowed to run before timing out.
+    /// None means no deadline (the reaper will not force a timeout).
+    deadline: Option<Duration>,
+}
+
+impl Promise {
+    pub const MAX_TASK_LEN: usize = 8_192;
+
+    pub fn submit(agent: AgentId, task: impl Into<String>) -> Result<Promise, PromiseError> {
+        let task = task.into();
+        let trimmed = task.trim();
+        if trimmed.is_empty() {
+            return Err(PromiseError::InvalidTask(InvalidTask::Empty));
+        }
+        if task.chars().count() > Self::MAX_TASK_LEN {
+            return Err(PromiseError::InvalidTask(InvalidTask::TooLong {
+                limit: Self::MAX_TASK_LEN,
+            }));
+        }
+        Ok(Promise {
+            id: PromiseId::new(),
+            agent,
+            task,
+            state: PromiseState::Pending,
+            running_since: None,
+            deadline: None,
+        })
+    }
+
+    /// Part 8: builder method to attach a deadline to this promise.
+    /// Called by the engine before inserting the promise into the store.
+    pub fn with_deadline(mut self, deadline: Duration) -> Self {
+        self.deadline = Some(deadline);
+        self
+    }
+
+    pub fn id(&self) -> PromiseId {
+        self.id
+    }
+
+    pub fn agent(&self) -> &AgentId {
+        &self.agent
+    }
+
+    pub fn task(&self) -> &str {
+        &self.task
+    }
+
+    pub fn state(&self) -> &PromiseState {
+        &self.state
+    }
+
+    /// Transition to Running and record when the task started.
+    /// The reaper uses `running_since` to detect overdue promises.
+    pub fn start(&mut self) -> &mut Self {
+        self.state = PromiseState::Running;
+        self.running_since = Some(Instant::now());
+        self
+    }
+
+    pub fn resolve(&mut self, result: impl Into<String>) {
+        self.state = PromiseState::Resolved(result.into());
+    }
+
+    pub fn fail(&mut self, error: PromiseError) {
+        self.state = PromiseState::Failed(error);
+    }
+
+    /// Part 8: transition to `TimedOut`.
+    pub fn time_out(&mut self) {
+        self.state = PromiseState::TimedOut;
+    }
+
+    /// Part 8: transition to `Cancelled`.
+    pub fn cancel(&mut self) {
+        self.state = PromiseState::Cancelled;
+    }
+
+    /// Part 8: returns true if this promise is `Running` and its deadline has
+    /// elapsed. Used by the reaper to find promises that need forcing.
+    pub fn is_overdue(&self) -> bool {
+        matches!(self.state, PromiseState::Running)
+            && self
+                .running_since
+                .zip(self.deadline)
+                .map(|(started, limit)| started.elapsed() > limit)
+                .unwrap_or(false)
+    }
+}
+
+/// What a single agent turn reported back.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AgentOutcome {
+    Completed { output: String },
+    TimedOut { waited_secs: u64 },
+    ToolError { tool: String, reason: String },
+    RateLimited { retry_after_secs: u64 },
+}
+
+/// Advance a running promise from a single agent outcome.
+pub fn track(promise: &mut Promise, outcome: AgentOutcome) -> Result<String, PromiseError> {
+    match outcome {
+        AgentOutcome::Completed { output } => {
+            promise.resolve(output.clone());
+            Ok(output)
+        }
+        AgentOutcome::TimedOut { waited_secs } => Err(PromiseError::AgentTimeout {
+            agent: promise.agent().clone(),
+            waited_secs,
+        }),
+        AgentOutcome::ToolError { tool, reason } => Err(PromiseError::tool_failed(tool, reason)),
+        AgentOutcome::RateLimited { retry_after_secs } => {
+            Err(PromiseError::RateLimited { retry_after_secs })
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Parts 2-5 carryover: reliability policy. Unchanged.
+// ---------------------------------------------------------------------------
+
+use std::collections::VecDeque;
+
+#[derive(Debug, Clone)]
+pub struct Rng {
+    state: u64,
+}
+
+impl Rng {
+    pub fn new(seed: u64) -> Self {
+        Rng {
+            state: seed ^ 0x9E37_79B9_7F4A_7C15,
+        }
+    }
+
+    fn next_u64(&mut self) -> u64 {
+        self.state = self.state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    }
+
+    fn next_f64(&mut self) -> f64 {
+        (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum BackoffStrategy {
+    Fixed {
+        delay: Duration,
+    },
+    Exponential {
+        initial: Duration,
+        multiplier: u32,
+        max: Duration,
+    },
+}
+
+impl BackoffStrategy {
+    pub fn exponential(initial: Duration, max: Duration) -> Self {
+        BackoffStrategy::Exponential {
+            initial,
+            multiplier: 2,
+            max,
+        }
+    }
+
+    pub fn nominal_delay(&self, attempt: u32) -> Duration {
+        match self {
+            BackoffStrategy::Fixed { delay } => *delay,
+            BackoffStrategy::Exponential {
+                initial,
+                multiplier,
+                max,
+            } => {
+                let factor = multiplier.saturating_pow(attempt.saturating_sub(1));
+                initial.checked_mul(factor).unwrap_or(*max).min(*max)
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Jitter {
+    None,
+    Full,
+    Equal,
+}
+
+impl Jitter {
+    pub fn apply(&self, nominal: Duration, rng: &mut Rng) -> Duration {
+        match self {
+            Jitter::None => nominal,
+            Jitter::Full => nominal.mul_f64(rng.next_f64()),
+            Jitter::Equal => {
+                let half = nominal.mul_f64(0.5);
+                half + half.mul_f64(rng.next_f64())
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct RetryPolicy {
+    pub max_attempts: u32,
+    pub backoff: BackoffStrategy,
+    pub jitter: Jitter,
+}
+
+impl RetryPolicy {
+    pub fn default_for_agents() -> Self {
+        RetryPolicy {
+            max_attempts: 3,
+            backoff: BackoffStrategy::exponential(Duration::from_secs(1), Duration::from_secs(30)),
+            jitter: Jitter::Full,
+        }
+    }
+
+    pub fn delay_before(
+        &self,
+        attempt: u32,
+        server_retry_after: Option<Duration>,
+        rng: &mut Rng,
+    ) -> Duration {
+        let nominal = server_retry_after.unwrap_or_else(|| self.backoff.nominal_delay(attempt));
+        self.jitter.apply(nominal, rng)
+    }
+}
+
+pub type RetryResult<T> = Result<T, PromiseError>;
+
+pub fn run_with_retry<T, Op, Sleep>(
+    policy: &RetryPolicy,
+    rng: &mut Rng,
+    mut operation: Op,
+    mut sleep: Sleep,
+) -> RetryResult<T>
+where
+    Op: FnMut(u32) -> RetryResult<T>,
+    Sleep: FnMut(Duration),
+{
+    let attempts = policy.max_attempts.max(1);
+    let mut last_error: Option<PromiseError> = None;
+    for attempt in 0..attempts {
+        match operation(attempt) {
+            Ok(value) => return Ok(value),
+            Err(err) => {
+                if !err.is_retryable() {
+                    return Err(err);
+                }
+                if attempt + 1 >= attempts {
+                    return Err(err);
+                }
+                let server_hint = err.server_retry_after();
+                let delay = policy.delay_before(attempt + 1, server_hint, rng);
+                last_error = Some(err);
+                sleep(delay);
+            }
+        }
+    }
+    Err(last_error.unwrap_or(PromiseError::RateLimited {
+        retry_after_secs: 0,
+    }))
+}
+
+#[derive(Debug)]
+pub struct BoundedQueue {
+    inner: VecDeque<Promise>,
+    capacity: usize,
+}
+
+impl BoundedQueue {
+    pub fn new(capacity: usize) -> Self {
+        BoundedQueue {
+            inner: VecDeque::with_capacity(capacity),
+            capacity,
+        }
+    }
+
+    pub fn enqueue(&mut self, promise: Promise) -> Result<PromiseId, PromiseError> {
+        if self.inner.len() >= self.capacity {
+            return Err(PromiseError::QueueFull {
+                capacity: self.capacity,
+            });
+        }
+        let id = promise.id();
+        self.inner.push_back(promise);
+        Ok(id)
+    }
+
+    pub fn dequeue(&mut self) -> Option<Promise> {
+        self.inner.pop_front()
+    }
+
+    pub fn len(&self) -> usize {
+        self.inner.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.inner.is_empty()
+    }
+
+    pub fn capacity(&self) -> usize {
+        self.capacity
+    }
+
+    pub fn is_full(&self) -> bool {
+        self.inner.len() >= self.capacity
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Parts 6-7 carryover: AgentTask, run_agent_task, run_with_retry_async.
+// Unchanged.
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone)]
+pub struct AgentTask {
+    pub think_time: Duration,
+    pub outcome: AgentOutcome,
+}
+
+impl AgentTask {
+    pub fn completing(think_time: Duration, output: impl Into<String>) -> Self {
+        AgentTask {
+            think_time,
+            outcome: AgentOutcome::Completed {
+                output: output.into(),
+            },
+        }
+    }
+
+    pub fn timing_out(think_time: Duration, waited_secs: u64) -> Self {
+        AgentTask {
+            think_time,
+            outcome: AgentOutcome::TimedOut { waited_secs },
+        }
+    }
+}
+
+pub async fn run_agent_task(
+    promise: &mut Promise,
+    task: AgentTask,
+) -> Result<String, PromiseError> {
+    promise.start();
+    tokio::time::sleep(task.think_time).await;
+    track(promise, task.outcome)
+}
+
+pub async fn run_with_retry_async<T, Op, Fut>(
+    policy: &RetryPolicy,
+    rng: &mut Rng,
+    mut operation: Op,
+) -> RetryResult<T>
+where
+    Op: FnMut(u32) -> Fut,
+    Fut: std::future::Future<Output = RetryResult<T>>,
+{
+    let attempts = policy.max_attempts.max(1);
+    let mut last_error: Option<PromiseError> = None;
+    for attempt in 0..attempts {
+        match operation(attempt).await {
+            Ok(value) => return Ok(value),
+            Err(err) => {
+                if !err.is_retryable() {
+                    return Err(err);
+                }
+                if attempt + 1 >= attempts {
+                    return Err(err);
+                }
+                let server_hint = err.server_retry_after();
+                let delay = policy.delay_before(attempt + 1, server_hint, rng);
+                last_error = Some(err);
+                tokio::time::sleep(delay).await;
+            }
+        }
+    }
+    Err(last_error.unwrap_or(PromiseError::RateLimited {
+        retry_after_secs: 0,
+    }))
+}
+
+// ---------------------------------------------------------------------------
+// Part 8: the timeout and cancellation layer.
+//
+// New types and changes from Part 7:
+//
+//   StatusUpdate: two new variants — TimedOut and Cancelled.
+//
+//   PromiseStore: adds `cancel_txs: HashMap<PromiseId, oneshot::Sender<()>>`.
+//     - `insert` now also registers a cancel sender.
+//     - `take_cancel_tx` removes and returns the sender (called when any
+//       terminal state is reached, so the sender doesn't outlive the task).
+//     - `overdue_running` is new: used by the reaper to find stuck promises.
+//     - `apply_outcome`, `time_out_promise`, `cancel_promise` are helper
+//       methods that combine a state transition with cancel-tx cleanup. They
+//       exist to avoid holding a borrow on `self.promises` across a borrow on
+//       `self.cancel_txs` (a borrow-checker constraint: NLL can release the
+//       promises borrow after last use, but only if the borrows are clearly
+//       sequential in the method body).
+//
+//   run_promise_task: now takes `deadline: Option<Duration>` and
+//     `cancel_rx: oneshot::Receiver<()>`. When a deadline is provided, the
+//     body is a three-arm select!: agent work vs. deadline vs. cancellation.
+//     Without a deadline, it's a two-arm select!: agent work vs. cancellation.
+//
+//   Engine: `submit` now accepts `deadline: Option<Duration>` and creates the
+//     oneshot channel pair internally.  `cancel(id)` retrieves the stored
+//     sender and fires it.  `spawn_reaper` starts the external safety-net task.
+// ---------------------------------------------------------------------------
+
+/// A message sent over the status channel when a promise changes state.
+///
+/// Part 8 adds `TimedOut` and `Cancelled`. The watcher in `pk` matches all
+/// six variants — the new ones print without acquiring a lock.
+#[derive(Debug, Clone)]
+pub enum StatusUpdate {
+    Started {
+        id: PromiseId,
+        agent: AgentId,
+    },
+    Completed {
+        id: PromiseId,
+        result: String,
+    },
+    Failed {
+        id: PromiseId,
+        error: PromiseError,
+    },
+    /// Part 8: the per-task deadline fired, or the reaper forced this transition.
+    TimedOut {
+        id: PromiseId,
+    },
+    /// Part 8: an explicit cancel signal arrived via Engine::cancel.
+    Cancelled {
+        id: PromiseId,
+    },
+}
+
+/// The shared promise registry.
+///
+/// Part 8 adds `cancel_txs`: one `oneshot::Sender<()>` per in-flight promise.
+/// When any terminal state is reached (Resolved, Failed, TimedOut, Cancelled),
+/// the helper methods remove the sender so it doesn't outlive the task.
+#[derive(Debug, Default)]
+pub struct PromiseStore {
+    promises: HashMap<PromiseId, Promise>,
+    cancel_txs: HashMap<PromiseId, oneshot::Sender<()>>,
+}
+
+impl PromiseStore {
+    fn new() -> Self {
+        Self::default()
+    }
+
+    fn insert(&mut self, promise: Promise, cancel_tx: oneshot::Sender<()>) -> PromiseId {
+        let id = promise.id();
+        self.promises.insert(id, promise);
+        self.cancel_txs.insert(id, cancel_tx);
+        id
+    }
+
+    fn get_mut(&mut self, id: &PromiseId) -> Option<&mut Promise> {
+        self.promises.get_mut(id)
+    }
+
+    pub fn get(&self, id: &PromiseId) -> Option<&Promise> {
+        self.promises.get(id)
+    }
+
+    pub fn len(&self) -> usize {
+        self.promises.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.promises.is_empty()
+    }
+
+    /// Remove and return the cancellation sender for `id`.
+    /// Called by all terminal-state helpers to avoid leaking senders.
+    pub fn take_cancel_tx(&mut self, id: &PromiseId) -> Option<oneshot::Sender<()>> {
+        self.cancel_txs.remove(id)
+    }
+
+    /// Part 8: returns the ids of all Running promises whose deadline has elapsed.
+    /// Used by the reaper task to find promises that the per-task select! missed.
+    pub fn overdue_running(&self) -> Vec<PromiseId> {
+        self.promises
+            .values()
+            .filter(|p| p.is_overdue())
+            .map(|p| p.id())
+            .collect()
+    }
+
+    /// Apply an agent outcome to the promise and clean up its cancel token.
+    ///
+    /// Uses two sequential borrow scopes so the compiler sees no overlap:
+    /// the promises map borrow (`p`) ends inside the inner `{}` block before
+    /// `cancel_txs.remove` starts.
+    fn apply_outcome(&mut self, id: PromiseId, outcome: AgentOutcome) -> StatusUpdate {
+        let result = {
+            if let Some(p) = self.promises.get_mut(&id) {
+                match track(p, outcome) {
+                    Ok(output) => Ok(output),
+                    Err(err) => {
+                        p.fail(err.clone());
+                        Err(err)
+                    }
+                }
+            } else {
+                Err(PromiseError::InvalidTask(InvalidTask::Empty))
+            }
+        }; // borrow of self.promises ends here
+        self.cancel_txs.remove(&id);
+        match result {
+            Ok(output) => StatusUpdate::Completed { id, result: output },
+            Err(error) => StatusUpdate::Failed { id, error },
+        }
+    }
+
+    /// Mark a Running promise as `TimedOut` and clean up its cancel token.
+    ///
+    /// Also fires the cancellation signal so the still-running task sees its
+    /// cancel_rx wake up and exits cleanly. The task's cancel branch checks
+    /// whether the promise is still `Running` before transitioning; finding
+    /// it `TimedOut` already, it exits without sending a duplicate status.
+    fn time_out_promise(&mut self, id: PromiseId) -> StatusUpdate {
+        {
+            if let Some(p) = self.promises.get_mut(&id) {
+                p.time_out();
+            }
+        } // borrow of self.promises ends here
+          // Fire the signal to wake the task's cancel_rx branch so the task exits.
+        if let Some(tx) = self.cancel_txs.remove(&id) {
+            let _ = tx.send(());
+        }
+        StatusUpdate::TimedOut { id }
+    }
+
+    /// Mark a Running promise as `Cancelled` and clean up its cancel token.
+    fn cancel_promise(&mut self, id: PromiseId) -> StatusUpdate {
+        {
+            if let Some(p) = self.promises.get_mut(&id) {
+                p.cancel();
+            }
+        } // borrow of self.promises ends here
+        self.cancel_txs.remove(&id);
+        StatusUpdate::Cancelled { id }
+    }
+}
+
+/// A cloneable handle to the shared promise store.
+pub type SharedStore = Arc<RwLock<PromiseStore>>;
+
+/// Drive one promise to completion as a spawned task, with optional deadline
+/// enforcement via `tokio::select!` and cooperative cancellation via a
+/// `oneshot` channel.
+///
+/// **Three-arm select! (deadline provided)**:
+/// ```text
+///   agent work ──────────── fires: apply outcome → Resolved or Failed
+///   deadline timer ──────── fires: → TimedOut
+///   cancel receiver ─────── fires: → Cancelled
+/// ```
+///
+/// **Two-arm select! (no deadline)**:
+/// ```text
+///   agent work ──────────── fires: apply outcome → Resolved or Failed
+///   cancel receiver ─────── fires: → Cancelled
+/// ```
+///
+/// In both cases, the branch that wins runs to completion; the others are
+/// dropped. Each branch acquires the write lock inside its body, never in a
+/// select! condition, so no lock is ever held across a yield point.
+async fn run_promise_task(
+    id: PromiseId,
+    task: AgentTask,
+    deadline: Option<Duration>,
+    store: SharedStore,
+    status_tx: mpsc::Sender<StatusUpdate>,
+    cancel_rx: oneshot::Receiver<()>,
+) {
+    // Step 1: mark Running, capture agent id. Lock is scoped; no lock
+    // is held when the select! starts polling its branches.
+    let agent = {
+        let mut guard = store.write().await;
+        match guard.get_mut(&id) {
+            Some(p) => {
+                p.start();
+                p.agent().clone()
+            }
+            None => return,
+        }
+    };
+
+    let _ = status_tx.send(StatusUpdate::Started { id, agent }).await;
+
+    let think_time = task.think_time;
+    let outcome = task.outcome;
+
+    // Step 2: race the agent work against the deadline (if any) and a
+    // cancellation signal. All branches share `outcome` and `store` from
+    // the outer scope; none creates futures that borrow across the .await.
+    let update = if let Some(deadline) = deadline {
+        // Three-arm select!: agent work, deadline, cancellation.
+        tokio::select! {
+            // Branch 1: agent work completed within the deadline.
+            _ = tokio::time::sleep(think_time) => {
+                let mut guard = store.write().await;
+                guard.apply_outcome(id, outcome)
+            }
+            // Branch 2: deadline elapsed before agent work finished.
+            // The agent work future is dropped; any partial work is abandoned.
+            _ = tokio::time::sleep(deadline) => {
+                let mut guard = store.write().await;
+                guard.time_out_promise(id)
+            }
+            // Branch 3: an explicit cancel arrived.
+            _ = cancel_rx => {
+                let mut guard = store.write().await;
+                // The reaper may have already set the promise to TimedOut and fired
+                // this cancel signal. If so, the promise is no longer Running;
+                // exit without sending a duplicate status update.
+                let already_terminal = {
+                    guard.get(&id)
+                        .map(|p| !matches!(p.state(), PromiseState::Running))
+                        .unwrap_or(true)
+                };
+                if already_terminal {
+                    guard.take_cancel_tx(&id);
+                    return;
+                }
+                guard.cancel_promise(id)
+            }
+        }
+    } else {
+        // Two-arm select!: agent work and cancellation only.
+        // The reaper handles timeouts for promises without a per-task deadline.
+        tokio::select! {
+            _ = tokio::time::sleep(think_time) => {
+                let mut guard = store.write().await;
+                guard.apply_outcome(id, outcome)
+            }
+            _ = cancel_rx => {
+                let mut guard = store.write().await;
+                let already_terminal = {
+                    guard.get(&id)
+                        .map(|p| !matches!(p.state(), PromiseState::Running))
+                        .unwrap_or(true)
+                };
+                if already_terminal {
+                    guard.take_cancel_tx(&id);
+                    return;
+                }
+                guard.cancel_promise(id)
+            }
+        }
+    };
+
+    let _ = status_tx.send(update).await;
+}
+
+/// The concurrent promise engine with timeout and cancellation support.
+///
+/// Part 8 changes from Part 7:
+/// - `submit` now accepts `deadline: Option<Duration>` and creates a
+///   cancellation channel for each promise.
+/// - `cancel` retrieves the stored sender and fires the signal.
+/// - `spawn_reaper` starts a background task that forces overdue promises to
+///   `TimedOut`.
+pub struct Engine {
+    store: SharedStore,
+    status_tx: mpsc::Sender<StatusUpdate>,
+    handles: Vec<JoinHandle<()>>,
+}
+
+impl Engine {
+    pub fn new(channel_capacity: usize) -> (Self, mpsc::Receiver<StatusUpdate>) {
+        let (tx, rx) = mpsc::channel(channel_capacity);
+        let engine = Engine {
+            store: Arc::new(RwLock::new(PromiseStore::new())),
+            status_tx: tx,
+            handles: Vec::new(),
+        };
+        (engine, rx)
+    }
+
+    /// Submit a promise without a deadline. The reaper can still time it out
+    /// if the promise carries a deadline set via `Promise::with_deadline`.
+    /// Cooperative cancellation via [`Engine::cancel`] always works.
+    pub async fn submit(&mut self, promise: Promise, task: AgentTask) -> PromiseId {
+        self.submit_inner(promise, task, None).await
+    }
+
+    /// Submit a promise with a per-task deadline. When the deadline elapses
+    /// before the agent work completes, the task's `select!` fires the timer
+    /// branch and marks the promise `TimedOut`.
+    pub async fn submit_with_deadline(
+        &mut self,
+        promise: Promise,
+        task: AgentTask,
+        deadline: Duration,
+    ) -> PromiseId {
+        self.submit_inner(promise, task, Some(deadline)).await
+    }
+
+    async fn submit_inner(
+        &mut self,
+        promise: Promise,
+        task: AgentTask,
+        deadline: Option<Duration>,
+    ) -> PromiseId {
+        let id = promise.id();
+        // Attach the deadline to the promise so the reaper can check is_overdue().
+        let promise = match deadline {
+            Some(d) => promise.with_deadline(d),
+            None => promise,
+        };
+
+        // Create the cancellation channel. The sender goes into the store;
+        // the receiver goes into the spawned task.
+        let (cancel_tx, cancel_rx) = oneshot::channel();
+
+        {
+            let mut guard = self.store.write().await;
+            guard.insert(promise, cancel_tx);
+        }
+
+        let store = Arc::clone(&self.store);
+        let tx = self.status_tx.clone();
+        let handle = tokio::spawn(run_promise_task(id, task, deadline, store, tx, cancel_rx));
+        self.handles.push(handle);
+        id
+    }
+
+    /// Send a cancellation signal to the task driving promise `id`.
+    ///
+    /// Returns `true` if the signal was sent (the task was still running),
+    /// `false` if the promise had already reached a terminal state (the sender
+    /// was removed by the terminal-state helper) or was never submitted.
+    pub async fn cancel(&self, id: PromiseId) -> bool {
+        let mut guard = self.store.write().await;
+        match guard.take_cancel_tx(&id) {
+            Some(tx) => tx.send(()).is_ok(),
+            None => false,
+        }
+    }
+
+    /// Start the reaper: a background task that wakes every `interval` and
+    /// forces any Running promise whose `is_overdue()` returns true to
+    /// `TimedOut`. Returns the reaper's `JoinHandle` and a sender that stops
+    /// it when you call `stop_tx.send(())` or drop it.
+    ///
+    /// The reaper complements the per-task select! rather than replacing it.
+    /// A promise driven by `submit_with_deadline` will almost always time out
+    /// via its own select! branch before the reaper checks it. The reaper
+    /// catches edge cases: a task that panicked (its JoinHandle is polled to
+    /// completion by `wait_all`, but the promise stays `Running`), a task that
+    /// was forcibly dropped, or a promise submitted via `submit` with a
+    /// deadline attached via `with_deadline` but no per-task timer.
+    pub fn spawn_reaper(&self, interval: Duration) -> (JoinHandle<()>, oneshot::Sender<()>) {
+        let store = Arc::clone(&self.store);
+        let tx = self.status_tx.clone();
+        let (stop_tx, mut stop_rx) = oneshot::channel::<()>();
+
+        let handle = tokio::spawn(async move {
+            loop {
+                tokio::select! {
+                    // Stop signal: the caller dropped the stop sender or called send().
+                    _ = &mut stop_rx => break,
+                    // Reaper tick: scan for overdue promises.
+                    _ = tokio::time::sleep(interval) => {
+                        let overdue = {
+                            let guard = store.read().await;
+                            guard.overdue_running()
+                        };
+                        for id in overdue {
+                            let update = {
+                                let mut guard = store.write().await;
+                                guard.time_out_promise(id)
+                            };
+                            // If the channel is closed (all receivers gone),
+                            // the engine has shut down; stop the reaper.
+                            if tx.send(update).await.is_err() {
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        (handle, stop_tx)
+    }
+
+    pub async fn wait_all(self) {
+        for handle in self.handles {
+            let _ = handle.await;
+        }
+    }
+
+    pub fn store(&self) -> SharedStore {
+        Arc::clone(&self.store)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // ---- Promise state: new variants ---------------------------------------
+
+    #[test]
+    fn a_new_promise_starts_pending() {
+        let p = Promise::submit(AgentId::new("researcher"), "summarize").unwrap();
+        assert_eq!(p.state(), &PromiseState::Pending);
+    }
+
+    #[test]
+    fn time_out_transitions_to_timed_out() {
+        let mut p = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        p.start();
+        p.time_out();
+        assert_eq!(p.state(), &PromiseState::TimedOut);
+    }
+
+    #[test]
+    fn cancel_transitions_to_cancelled() {
+        let mut p = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        p.start();
+        p.cancel();
+        assert_eq!(p.state(), &PromiseState::Cancelled);
+    }
+
+    #[test]
+    fn is_overdue_false_before_start() {
+        let p = Promise::submit(AgentId::new("researcher"), "task")
+            .unwrap()
+            .with_deadline(Duration::from_millis(1));
+        assert!(!p.is_overdue());
+    }
+
+    #[test]
+    fn is_overdue_false_without_deadline() {
+        let mut p = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        p.start();
+        assert!(!p.is_overdue());
+    }
+
+    // ---- Engine: per-task deadline (select! timer branch) ------------------
+
+    #[tokio::test(start_paused = true)]
+    async fn engine_resolves_fast_promise_within_deadline() {
+        let (mut engine, mut rx) = Engine::new(16);
+
+        let promise = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        let task = AgentTask::completing(Duration::from_millis(100), "done");
+
+        let id = engine
+            .submit_with_deadline(promise, task, Duration::from_millis(500))
+            .await;
+
+        // Capture the store Arc BEFORE wait_all consumes the engine.
+        let store = engine.store();
+        engine.wait_all().await;
+
+        // Drain the channel.
+        let mut timed_out = false;
+        while let Ok(update) = rx.try_recv() {
+            if matches!(update, StatusUpdate::TimedOut { id: tid } if tid == id) {
+                timed_out = true;
+            }
+        }
+        assert!(!timed_out, "promise should resolve, not time out");
+
+        // Store reflects the resolved state.
+        let guard = store.read().await;
+        let state = guard.get(&id).map(|p| p.state().clone());
+        assert!(
+            matches!(state, Some(PromiseState::Resolved(_))),
+            "expected Resolved, got {state:?}"
+        );
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn engine_times_out_slow_promise() {
+        let (mut engine, mut rx) = Engine::new(16);
+
+        let promise = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        // Agent takes 2s but deadline is 500ms.
+        let task = AgentTask::completing(Duration::from_millis(2000), "done");
+
+        let id = engine
+            .submit_with_deadline(promise, task, Duration::from_millis(500))
+            .await;
+
+        engine.wait_all().await;
+
+        let mut saw_timed_out = false;
+        while let Ok(update) = rx.try_recv() {
+            if matches!(update, StatusUpdate::TimedOut { id: tid } if tid == id) {
+                saw_timed_out = true;
+            }
+        }
+        assert!(saw_timed_out, "expected TimedOut on the status channel");
+    }
+
+    // ---- Engine: cooperative cancellation ----------------------------------
+
+    #[tokio::test(start_paused = true)]
+    async fn engine_cancels_in_flight_promise() {
+        let (mut engine, mut rx) = Engine::new(16);
+
+        let promise = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        // Long-running task; we will cancel it before it finishes.
+        let task = AgentTask::completing(Duration::from_millis(5000), "done");
+
+        let id = engine.submit(promise, task).await;
+
+        // Advance virtual time slightly so the task starts.
+        tokio::time::advance(Duration::from_millis(10)).await;
+        tokio::task::yield_now().await;
+
+        let sent = engine.cancel(id).await;
+        assert!(sent, "cancel signal should be sent to a running task");
+
+        engine.wait_all().await;
+
+        let mut saw_cancelled = false;
+        while let Ok(update) = rx.try_recv() {
+            if matches!(update, StatusUpdate::Cancelled { id: cid } if cid == id) {
+                saw_cancelled = true;
+            }
+        }
+        assert!(saw_cancelled, "expected Cancelled on the status channel");
+    }
+
+    // Note: uses real time (~200ms) for the same reason as the reaper test —
+    // ensuring the spawned task has fully completed before the assert.
+    #[tokio::test]
+    async fn cancel_returns_false_after_promise_resolves() {
+        let (mut engine, _rx) = Engine::new(16);
+
+        let promise = Promise::submit(AgentId::new("researcher"), "task").unwrap();
+        let task = AgentTask::completing(Duration::from_millis(50), "done");
+        let id = engine.submit(promise, task).await;
+
+        // Wait long enough for the task to resolve and clean up its cancel_tx.
+        tokio::time::sleep(Duration::from_millis(200)).await;
+
+        // apply_outcome already removed the cancel_tx from the store.
+        let sent = engine.cancel(id).await;
+        assert!(!sent, "cancel should return false once promise is terminal");
+
+        engine.wait_all().await;
+    }
+
+    // ---- Reaper ------------------------------------------------------------
+
+    // Note: this test uses real wall time because `Promise::is_overdue()` calls
+    // `std::time::Instant::elapsed()`, which does not respect tokio's virtual
+    // clock. The durations are small (< 500ms total) so the test stays fast.
+    #[tokio::test]
+    async fn reaper_forces_overdue_promise_to_timed_out() {
+        // Submit WITHOUT per-task deadline (Engine::submit, two-arm select!).
+        // The deadline lives on the promise struct only; the reaper detects it.
+        let (mut engine, mut rx) = Engine::new(16);
+
+        let promise = Promise::submit(AgentId::new("researcher"), "task")
+            .unwrap()
+            .with_deadline(Duration::from_millis(50)); // 50ms deadline
+
+        // Slow task (10 seconds — will be force-terminated by the reaper).
+        let task = AgentTask::completing(Duration::from_millis(10_000), "done");
+        let id = engine.submit(promise, task).await;
+
+        // Start the reaper at 25ms intervals. By 100ms the promise has been
+        // running for ~100ms > 50ms deadline; the reaper catches it.
+        let (reaper_handle, stop_tx) = engine.spawn_reaper(Duration::from_millis(25));
+
+        // Wait long enough for the reaper to have fired at least twice.
+        tokio::time::sleep(Duration::from_millis(200)).await;
+
+        // Stop the reaper.
+        let _ = stop_tx.send(());
+        let _ = reaper_handle.await;
+
+        // time_out_promise already fired the cancel signal to the task.
+        // wait_all will complete quickly.
+        engine.wait_all().await;
+
+        let mut saw_timed_out = false;
+        while let Ok(update) = rx.try_recv() {
+            if matches!(update, StatusUpdate::TimedOut { id: tid } if tid == id) {
+                saw_timed_out = true;
+            }
+        }
+        assert!(saw_timed_out, "reaper should have forced TimedOut");
+    }
+
+    // ---- Parts 4/5 carryover tests -----------------------------------------
+
+    #[test]
+    fn submit_rejects_blank_task() {
+        let err = Promise::submit(AgentId::new("researcher"), "   ").unwrap_err();
+        assert_eq!(err, PromiseError::InvalidTask(InvalidTask::Empty));
+    }
+
+    #[test]
+    fn track_resolves_a_completed_outcome() {
+        let mut p = Promise::submit(AgentId::new("a"), "task").unwrap();
+        p.start();
+        let result = track(
+            &mut p,
+            AgentOutcome::Completed {
+                output: "done".into(),
+            },
+        );
+        assert_eq!(result.unwrap(), "done");
+        assert_eq!(p.state(), &PromiseState::Resolved("done".into()));
+    }
+
+    #[test]
+    fn display_covers_new_states() {
+        let mut p = Promise::submit(AgentId::new("a"), "task").unwrap();
+        p.start();
+        p.time_out();
+        assert_eq!(p.state().to_string(), "timed out");
+
+        let mut p2 = Promise::submit(AgentId::new("a"), "task").unwrap();
+        p2.start();
+        p2.cancel();
+        assert_eq!(p2.state().to_string(), "cancelled");
+    }
+}

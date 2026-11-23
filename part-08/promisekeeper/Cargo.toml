@@ -1,0 +1,15 @@
+[package]
+name = "promisekeeper"
+description = "Part 8: timeouts via tokio::select!, cooperative cancellation, and a reaper task"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+uuid.workspace = true
+thiserror.workspace = true
+# `sync` supplies RwLock, mpsc, and oneshot. `time` supplies sleep and timeout.
+tokio = { workspace = true, features = ["time", "sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync", "test-util"] }
