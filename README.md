@@ -21,6 +21,12 @@ Each chapter has its own self-contained, runnable folder. You can open any `part
 part-01/   The decision + a runnable "promise lifecycle" taste
 part-02/   Ownership: who owns an in-flight promise
 part-03/   Cargo workspace + the first real `pk submit`
+part-04/   Typed failures: error handling for agents and tools
+part-05/   Retry, backoff, and backpressure
+part-06/   Async foundations: tokio and .await
+part-07/   The concurrent engine: shared state without data races
+part-08/   Timeouts, cancellation, and the reaper task
+part-09/   The lifecycle state machine: illegal promise states don't compile
 ...
 part-18/   Capstone: cost, compute, and carbon per task vs. Python
 ```
@@ -45,8 +51,19 @@ cargo run -p pk -- submit --agent researcher --task "summarize the Q3 10-K filin
 
 ## The series
 
-Part 1: *Build a Promise Engine for AI Agents in Rust (Why This, Why Rust)*
-(Links to each article are added as they publish.)
+| Part | Article | Code |
+|------|---------|------|
+| 1 | [Build a Promise Engine for AI Agents in Rust (Why This, Why Rust)](https://medium.com/gitconnected/build-a-promise-engine-for-ai-agents-in-rust-fcdd3bb698c3) | [`part-01/`](part-01/) |
+| 2 | [Who Owns an In-Flight Promise? Ownership and Borrowing in Practice](https://medium.com/gitconnected/rust-promise-engine-part-2-who-owns-an-in-flight-promise-ownership-in-rust-afda5fddca7d) | [`part-02/`](part-02/) |
+| 3 | [Project Skeleton: Cargo Workspace, First Type, First Command](https://medium.com/gitconnected/cargo-workspace-to-first-pk-submit-a-rust-skeleton-63ed0e82b0d9) | [`part-03/`](part-03/) |
+| 4 | [Typed Failures: When Agents and Tools Let You Down](https://medium.com/gitconnected/typed-failures-error-handling-in-rust-for-agents-1e2d8f3ce9c2) | [`part-04/`](part-04/) |
+| 5 | [Retry, Backoff, and Backpressure: Keeping a Flaky Swarm Alive](https://levelup.gitconnected.com/retry-backoff-and-backpressure-in-rust-for-agents-0832849d17f1) | [`part-05/`](part-05/) |
+| 6 | [Async Foundations: tokio and .await Without the Hand-Waving](https://medium.com/gitconnected/async-foundations-tokio-and-await-in-rust-for-agents-a0aa98f58666) | [`part-06/`](part-06/) |
+| 7 | [The Concurrent Engine: Tracking Many Agents Without Data Races](https://levelup.gitconnected.com/the-concurrent-engine-shared-state-without-data-races-in-rust-23bdbc9e7b94) | [`part-07/`](part-07/) |
+| 8 | [Timeouts and Cancellation: The Reaper That Kills Hung Agents](https://the-architect-ds.medium.com/rust-tokio-timeout-killing-hung-agents-with-select-a2164e8785a3) | [`part-08/`](part-08/) |
+| 9 | The Lifecycle State Machine: Making Illegal Promise States Impossible *(coming soon)* | [`part-09/`](part-09/) |
+
+Links are added as each article publishes.
 
 ## Code standards
 
