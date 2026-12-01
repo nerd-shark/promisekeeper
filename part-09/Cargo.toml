@@ -1,0 +1,31 @@
+# Part 9: the lifecycle state machine.
+#
+# Part 8 left `PromiseState` loose: any method could move a promise from any
+# state to any other, and `running_since` / `deadline` rode along on every
+# promise whether or not they meant anything. Part 9 makes each variant own
+# only the data valid in that state, routes every change through one checked
+# `transition` function, adds a typestate `Task<S>` for the single-owner path,
+# and adds a serde-friendly `StoredState` for Part 13.
+#
+# New external crate: `serde` (derive feature). `serde_json` is a dev-dependency
+# used only by the tests to show the persistence boundary rejecting bad rows.
+
+[workspace]
+resolver = "2"
+members = ["promisekeeper", "pk"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+uuid = { version = "1", features = ["v4"] }
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+anyhow = "1"
+# `sync` enables Arc<RwLock<>>, mpsc, and oneshot, all used since Part 7.
+# `rt-multi-thread`, `macros`, and `time` carry over from Part 7 unchanged.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
