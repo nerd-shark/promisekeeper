@@ -27,6 +27,7 @@ part-06/   Async foundations: tokio and .await
 part-07/   The concurrent engine: shared state without data races
 part-08/   Timeouts, cancellation, and the reaper task
 part-09/   The lifecycle state machine: illegal promise states don't compile
+part-10/   Testing: proptest, mockall, and paused-time async tests
 ...
 part-18/   Capstone: cost, compute, and carbon per task vs. Python
 ```
@@ -61,7 +62,8 @@ cargo run -p pk -- submit --agent researcher --task "summarize the Q3 10-K filin
 | 6 | [Async Foundations: tokio and .await Without the Hand-Waving](https://medium.com/gitconnected/async-foundations-tokio-and-await-in-rust-for-agents-a0aa98f58666) | [`part-06/`](part-06/) |
 | 7 | [The Concurrent Engine: Tracking Many Agents Without Data Races](https://levelup.gitconnected.com/the-concurrent-engine-shared-state-without-data-races-in-rust-23bdbc9e7b94) | [`part-07/`](part-07/) |
 | 8 | [Timeouts and Cancellation: The Reaper That Kills Hung Agents](https://the-architect-ds.medium.com/rust-tokio-timeout-killing-hung-agents-with-select-a2164e8785a3) | [`part-08/`](part-08/) |
-| 9 | The Lifecycle State Machine: Making Illegal Promise States Impossible *(coming soon)* | [`part-09/`](part-09/) |
+| 9 | [The Lifecycle State Machine: Making Illegal Promise States Impossible](https://medium.com/@the-architect-ds/rust-typestate-pattern-make-illegal-promise-states-unrepresentable-c3b4975864bc) | [`part-09/`](part-09/) |
+| 10 | Testing PromiseKeeper: Property Tests Find the Bug You'd Have Shipped *(coming soon)* | [`part-10/`](part-10/): `proptest` properties over the lifecycle, a `mockall` agent, paused-time async tests, and the engine bug they found |
 
 Links are added as each article publishes.
 
