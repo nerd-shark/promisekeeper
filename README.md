@@ -28,6 +28,7 @@ part-07/   The concurrent engine: shared state without data races
 part-08/   Timeouts, cancellation, and the reaper task
 part-09/   The lifecycle state machine: illegal promise states don't compile
 part-10/   Testing: proptest, mockall, and paused-time async tests
+part-11/   The orchestrator CLI: batch, live watch, exit codes, releases
 ...
 part-18/   Capstone: cost, compute, and carbon per task vs. Python
 ```
@@ -63,7 +64,8 @@ cargo run -p pk -- submit --agent researcher --task "summarize the Q3 10-K filin
 | 7 | [The Concurrent Engine: Tracking Many Agents Without Data Races](https://levelup.gitconnected.com/the-concurrent-engine-shared-state-without-data-races-in-rust-23bdbc9e7b94) | [`part-07/`](part-07/) |
 | 8 | [Timeouts and Cancellation: The Reaper That Kills Hung Agents](https://the-architect-ds.medium.com/rust-tokio-timeout-killing-hung-agents-with-select-a2164e8785a3) | [`part-08/`](part-08/) |
 | 9 | [The Lifecycle State Machine: Making Illegal Promise States Impossible](https://medium.com/@the-architect-ds/rust-typestate-pattern-make-illegal-promise-states-unrepresentable-c3b4975864bc) | [`part-09/`](part-09/) |
-| 10 | Testing PromiseKeeper: Property Tests Find the Bug You'd Have Shipped *(coming soon)* | [`part-10/`](part-10/): `proptest` properties over the lifecycle, a `mockall` agent, paused-time async tests, and the engine bug they found |
+| 10 | [Rust Property Testing with proptest: Find Bugs Unit Tests Miss](https://the-architect-ds.medium.com/rust-property-testing-with-proptest-find-bugs-unit-tests-miss-c5530527195a) | [`part-10/`](part-10/): `proptest` properties over the lifecycle, a `mockall` agent, paused-time async tests, and the engine bug they found |
+| 11 | The Orchestrator CLI: Submit, Watch, Cancel, Ship *(coming soon)* | [`part-11/`](part-11/): `pk` with batch submit, a live `watch` dashboard, exit codes a script can branch on, `rayon` validation, and a release workflow |
 
 Links are added as each article publishes.
 
