@@ -27,6 +27,9 @@ part-06/   Async foundations: tokio and .await
 part-07/   The concurrent engine: shared state without data races
 part-08/   Timeouts, cancellation, and the reaper task
 part-09/   The lifecycle state machine: illegal promise states don't compile
+part-10/   Testing: proptest, mockall, and paused-time async tests
+part-11/   The orchestrator CLI: batch, live watch, exit codes, releases
+part-12/   The engine as a service: axum, the HTTP API, typed errors as statuses
 ...
 part-18/   Capstone: cost, compute, and carbon per task vs. Python
 ```
@@ -61,8 +64,11 @@ cargo run -p pk -- submit --agent researcher --task "summarize the Q3 10-K filin
 | 6 | [Async Foundations: tokio and .await Without the Hand-Waving](https://medium.com/gitconnected/async-foundations-tokio-and-await-in-rust-for-agents-a0aa98f58666) | [`part-06/`](part-06/) |
 | 7 | [The Concurrent Engine: Tracking Many Agents Without Data Races](https://levelup.gitconnected.com/the-concurrent-engine-shared-state-without-data-races-in-rust-23bdbc9e7b94) | [`part-07/`](part-07/) |
 | 8 | [Timeouts and Cancellation: The Reaper That Kills Hung Agents](https://the-architect-ds.medium.com/rust-tokio-timeout-killing-hung-agents-with-select-a2164e8785a3) | [`part-08/`](part-08/) |
-| 9 | The Lifecycle State Machine: Making Illegal Promise States Impossible *(coming soon)* | [`part-09/`](part-09/) |
+| 9 | [The Lifecycle State Machine: Making Illegal Promise States Impossible](https://medium.com/@the-architect-ds/rust-typestate-pattern-make-illegal-promise-states-unrepresentable-c3b4975864bc) | [`part-09/`](part-09/) |
+| 10 | [Rust Property Testing with proptest: Find Bugs Unit Tests Miss](https://the-architect-ds.medium.com/rust-property-testing-with-proptest-find-bugs-unit-tests-miss-c5530527195a) | [`part-10/`](part-10/): `proptest` properties over the lifecycle, a `mockall` agent, paused-time async tests, and the engine bug they found |
+| 11 | [Rust CLI Tutorial: Build a Batch Orchestrator with clap and rayon](https://the-architect-ds.medium.com/rust-cli-tutorial-build-a-batch-orchestrator-with-clap-and-rayon-44f9bc31c2d2) | [`part-11/`](part-11/): `pk` with batch submit, a live `watch` dashboard, exit codes a script can branch on, `rayon` validation, and a release workflow |
 
+| 12 | The Engine as a Service: axum and the HTTP API *(coming soon)* | [`part-12/`](part-12/): the engine behind an `axum` API (submit, status, cancel, list), `PromiseError` mapped to HTTP statuses, body validation, an optional bearer token |
 Links are added as each article publishes.
 
 ## Code standards
