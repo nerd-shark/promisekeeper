@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, agent, task, deadline_ms, submitted_at, state,\n                    started_at, finished_at, result, error, timed_out_after_ms\n               FROM promises WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "agent",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "task",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "deadline_ms",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "submitted_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "state",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "started_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "finished_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "result",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "error",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "timed_out_after_ms",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "ba2dc9446928206ea7306bb298667c5c44a4f46b30731e2c0319ecb3fd8553ee"
+}

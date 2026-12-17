@@ -30,6 +30,7 @@ part-09/   The lifecycle state machine: illegal promise states don't compile
 part-10/   Testing: proptest, mockall, and paused-time async tests
 part-11/   The orchestrator CLI: batch, live watch, exit codes, releases
 part-12/   The engine as a service: axum, the HTTP API, typed errors as statuses
+part-13/   Durable promises: sqlx, Postgres, migrations, startup recovery
 ...
 part-18/   Capstone: cost, compute, and carbon per task vs. Python
 ```
@@ -68,7 +69,8 @@ cargo run -p pk -- submit --agent researcher --task "summarize the Q3 10-K filin
 | 10 | [Rust Property Testing with proptest: Find Bugs Unit Tests Miss](https://the-architect-ds.medium.com/rust-property-testing-with-proptest-find-bugs-unit-tests-miss-c5530527195a) | [`part-10/`](part-10/): `proptest` properties over the lifecycle, a `mockall` agent, paused-time async tests, and the engine bug they found |
 | 11 | [Rust CLI Tutorial: Build a Batch Orchestrator with clap and rayon](https://the-architect-ds.medium.com/rust-cli-tutorial-build-a-batch-orchestrator-with-clap-and-rayon-44f9bc31c2d2) | [`part-11/`](part-11/): `pk` with batch submit, a live `watch` dashboard, exit codes a script can branch on, `rayon` validation, and a release workflow |
 
-| 12 | The Engine as a Service: axum and the HTTP API *(coming soon)* | [`part-12/`](part-12/): the engine behind an `axum` API (submit, status, cancel, list), `PromiseError` mapped to HTTP statuses, body validation, an optional bearer token |
+| 12 | [Rust Axum Tutorial: Put the PromiseKeeper Engine Behind an HTTP API](https://medium.com/gitconnected/rust-axum-tutorial-put-the-promisekeeper-engine-behind-an-http-api-b57b6401793b) | [`part-12/`](part-12/): the engine behind an `axum` API (submit, status, cancel, list), `PromiseError` mapped to HTTP statuses, body validation, an optional bearer token |
+| 13 | Durable Promises: sqlx, Postgres, and Compile-Time-Checked SQL *(coming soon)* | [`part-13/`](part-13/): a Postgres promise store with `sqlx` checked queries, migrations, CHECK constraints that mirror the lifecycle enum, and startup recovery for promises that were `running` at a crash |
 Links are added as each article publishes.
 
 ## Code standards
@@ -78,6 +80,8 @@ Every part follows the same conventions, enforced by config at the repo root:
 - **Formatting**: `cargo fmt` (see `rustfmt.toml`, stable-only options, 100-column width).
 - **Linting**: `cargo clippy -- -D warnings` must pass (see `clippy.toml`).
 - **Editors**: `.editorconfig` keeps whitespace and line endings consistent.
+
+From Part 13 on, the store crate also needs a Postgres database; see [`part-13/README.md`](part-13/README.md).
 
 Run both from inside any part directory:
 
