@@ -1,0 +1,21 @@
+# Part 15: a sample agent tool, compiled to WebAssembly (wasm32-wasip1).
+# Deliberately NOT a member of the part-15 workspace: it targets wasm, not the host.
+# Build: cargo build --release --target wasm32-wasip1   (see ../README.md)
+[workspace]
+
+[package]
+name = "probe-tool"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A small, hostile-by-design tool: it tries to read env vars and files, spin, and allocate."
+
+[[bin]]
+name = "probe"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

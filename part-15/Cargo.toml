@@ -1,0 +1,61 @@
+# Part 15: the WebAssembly sandbox. The new crate is promisekeeper-sandbox (wasmtime + WASI, fuel and memory limits,
+# a SandboxedTool that implements Agent, pk-sandbox-demo). The sample tool is wasm-tools/probe, built separately for wasm32-wasip1.
+# Every other crate is unchanged from Part 14.
+# Part 9: the lifecycle state machine.
+#
+# Part 8 left `PromiseState` loose: any method could move a promise from any
+# state to any other, and `running_since` / `deadline` rode along on every
+# promise whether or not they meant anything. Part 9 makes each variant own
+# only the data valid in that state, routes every change through one checked
+# `transition` function, adds a typestate `Task<S>` for the single-owner path,
+# and adds a serde-friendly `StoredState` for Part 13.
+#
+# New external crate: `serde` (derive feature). `serde_json` is a dev-dependency
+# used only by the tests to show the persistence boundary rejecting bad rows.
+
+[workspace]
+resolver = "2"
+members = ["promisekeeper", "pk", "promisekeeper-server", "promisekeeper-store", "promisekeeper-telemetry", "promisekeeper-sandbox"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+uuid = { version = "1", features = ["v4"] }
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+anyhow = "1"
+# `sync` enables Arc<RwLock<>>, mpsc, and oneshot, all used since Part 7.
+# `rt-multi-thread`, `macros`, and `time` carry over from Part 7 unchanged.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Part 10: test-only crates, used as dev-dependencies of `promisekeeper`.
+proptest = "1"
+mockall = "0.15"
+# Part 11: terminal progress and data-parallel validation, used only by pk.
+indicatif = "0.18"
+rayon = "1"
+
+# Part 12: the HTTP service. axum for routing and extractors, tower for test-time oneshot calls.
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+# Part 13: Postgres access. No TLS feature: the demo connects to localhost.
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "migrate", "macros", "uuid"] }
+
+# Part 14: tracing and OpenTelemetry. The four opentelemetry-family crates are released together;
+# keep their versions in step (tracing-opentelemetry 0.34 pairs with opentelemetry 0.33).
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-opentelemetry = "0.34"
+opentelemetry = "0.33"
+opentelemetry_sdk = "0.33"
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client"] }
+
+# Part 15: the WebAssembly sandbox. wasmtime runs the tool; wasmtime-wasi grants (or withholds) capabilities.
+# Both are released in lockstep: keep the versions equal. 48 is the newest line that builds on Rust 1.95 (52 needs 1.98).
+wasmtime = "48"
+wasmtime-wasi = "48"

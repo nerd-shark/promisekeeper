@@ -1,0 +1,20 @@
+[package]
+name = "promisekeeper-sandbox"
+description = "Part 15: run agent tools as WebAssembly modules with no ambient authority, a fuel budget and a memory ceiling"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+wasmtime.workspace = true
+wasmtime-wasi.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync"] }
+
+[[bin]]
+name = "pk-sandbox-demo"
+path = "src/bin/pk-sandbox-demo.rs"
