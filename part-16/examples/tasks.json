@@ -1,0 +1,8 @@
+[
+  {"agent": "researcher", "task": "summarize the Q3 10-K filings", "think_ms": 300},
+  {"agent": "researcher", "task": "extract risk factors", "think_ms": 700},
+  {"agent": "analyst", "task": "compare margins year over year", "think_ms": 1200},
+  {"agent": "analyst", "task": "draft the board memo", "think_ms": 6000, "deadline_ms": 1500},
+  {"agent": "writer", "task": "translate the memo", "think_ms": 400, "fail": true},
+  {"agent": "writer", "task": "rewrite the executive summary", "think_ms": 9000}
+]

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["maturin>=1.9.4,<2"]
+build-backend = "maturin"
+
+[project]
+name = "promisekeeper-py"
+version = "0.1.0"
+description = "PromiseKeeper engine for Python (Rust, PyO3). Part 16 of Rust for Systems Architects."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[tool.maturin]
+module-name = "promisekeeper_py"
+# Cargo.toml here is a workspace member; build from this directory.
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]

@@ -1,0 +1,24 @@
+[package]
+name = "promisekeeper-store"
+description = "Part 13: a Postgres-backed promise store with sqlx compile-time-checked queries"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "promisekeeper_store"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pk-store-demo"
+path = "src/main.rs"
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+sqlx.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync"] }
