@@ -1,0 +1,18 @@
+[package]
+name = "promisekeeper-py"
+description = "Part 16: the promise engine as a Python module (PyO3). submit() and status() from Python, C tool underneath"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "promisekeeper_py"
+# cdylib is the Python extension module; rlib lets `cargo test` link the unit tests.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+promisekeeper-ffi = { path = "../promisekeeper-ffi" }
+# No `extension-module` feature: it is deprecated. maturin >= 1.9.4 handles linking.
+pyo3 = "0.30"
+tokio = { workspace = true, features = ["rt-multi-thread", "time", "sync"] }

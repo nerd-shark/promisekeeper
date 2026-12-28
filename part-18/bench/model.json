@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-12-27",
+  "provider": "Google Cloud Run, instance-based billing, Tier 1 region us-central1",
+  "price_per_vcpu_second_usd": 0.000018,
+  "price_per_gib_second_usd": 0.000002,
+  "cpu_watts_min": 0.71,
+  "cpu_watts_max": 4.26,
+  "memory_kwh_per_gb_hour": 0.000392,
+  "pue": 1.1,
+  "grid_g_co2e_per_kwh": 413,
+  "reserved_vcpus": 1.0,
+  "reserved_gib": 0.5
+}

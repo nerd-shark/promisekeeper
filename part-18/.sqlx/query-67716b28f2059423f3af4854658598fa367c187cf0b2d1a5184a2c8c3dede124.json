@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE promises\n                SET state = $2, started_at = $3, finished_at = $4,\n                    result = $5, error = $6, timed_out_after_ms = $7\n              WHERE id = $1 AND state IN ('pending', 'running')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "67716b28f2059423f3af4854658598fa367c187cf0b2d1a5184a2c8c3dede124"
+}

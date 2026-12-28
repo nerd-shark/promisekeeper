@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE promises\n                SET state = 'failed', error = $1, finished_at = $2, started_at = NULL\n              WHERE state = 'running'\n          RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e53f2adb6d2191881cbb4d720e94465e636de1abead6d1eaa9deaca87fb649ba"
+}

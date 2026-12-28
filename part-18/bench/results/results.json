@@ -1,0 +1,5663 @@
+{
+  "model": {
+    "as_of": "2026-12-27",
+    "provider": "Google Cloud Run, instance-based billing, Tier 1 region us-central1",
+    "price_per_vcpu_second_usd": 1.8e-05,
+    "price_per_gib_second_usd": 2e-06,
+    "cpu_watts_min": 0.71,
+    "cpu_watts_max": 4.26,
+    "memory_kwh_per_gb_hour": 0.000392,
+    "pue": 1.1,
+    "grid_g_co2e_per_kwh": 413,
+    "reserved_vcpus": 1.0,
+    "reserved_gib": 0.5
+  },
+  "python": "3.14.3",
+  "platform": "win32",
+  "runs_per_cell": 15,
+  "scenarios": {
+    "agent-bound": {
+      "params": {
+        "promises": 500,
+        "think_ms": 50,
+        "deadline_ms": 200,
+        "slow_ms": 1000
+      },
+      "rows": [
+        {
+          "impl": "rust-1-thread",
+          "runs": 15,
+          "promises": 500,
+          "workload_wall_s": 0.215031,
+          "cpu_s": 0.0,
+          "cpu_total_s": 0.036458333333333336,
+          "startup_cpu_s": 0.04583333333333333,
+          "peak_mib": 5.87109375,
+          "promises_per_s": 2325.246127302575,
+          "cpu_us_per_promise": 0.0,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            }
+          ],
+          "engine_busy_s": 0.001455,
+          "reserved_cost_usd_per_million": 0.008171178000000001,
+          "attributed_cost_usd_per_million": 4.9315123443603516e-06,
+          "carbon_g_per_million": 0.049169920261000005,
+          "dynamic_carbon_g_per_million": 0.0
+        },
+        {
+          "impl": "rust-8-threads",
+          "runs": 15,
+          "promises": 500,
+          "workload_wall_s": 0.214638,
+          "cpu_s": 0.009375000000000001,
+          "cpu_total_s": 0.046875,
+          "startup_cpu_s": 0.0375,
+          "peak_mib": 6.0390625,
+          "promises_per_s": 2329.5036293666544,
+          "cpu_us_per_promise": 18.75,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            }
+          ],
+          "engine_busy_s": 0.003155
+        },
+        {
+          "impl": "python",
+          "runs": 15,
+          "promises": 500,
+          "workload_wall_s": 0.224382,
+          "cpu_s": 0.034375000000000044,
+          "cpu_total_s": 0.4635416666666667,
+          "startup_cpu_s": 0.42916666666666664,
+          "peak_mib": 26.55078125,
+          "promises_per_s": 2228.342736939683,
+          "cpu_us_per_promise": 68.75000000000009,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            },
+            {
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0
+            }
+          ],
+          "reserved_cost_usd_per_million": 0.008526516000000001,
+          "attributed_cost_usd_per_million": 0.001260771552337648,
+          "carbon_g_per_million": 0.08210749203922228,
+          "dynamic_carbon_g_per_million": 0.030799331597222264
+        }
+      ],
+      "raw": {
+        "rust-1-thread": [
+          {
+            "process_wall_s": 0.3005000999992262,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.209128,
+              "engine_busy_s": 0.001795,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2955261999995855,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.84765625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.217248,
+              "engine_busy_s": 0.001402,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2892977999999857,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.859375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.217636,
+              "engine_busy_s": 0.0016,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2842998999994961,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.8515625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.2156,
+              "engine_busy_s": 0.002184,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.290223099999821,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.87890625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.219502,
+              "engine_busy_s": 0.001513,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2779938999992737,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.8515625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.203976,
+              "engine_busy_s": 0.001407,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2821083999997427,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.87109375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.21502,
+              "engine_busy_s": 0.001314,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.28062229999977717,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.86328125,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.206072,
+              "engine_busy_s": 0.001697,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.27658960000007937,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.85546875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.204941,
+              "engine_busy_s": 0.001455,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2970688000004884,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.87109375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.215031,
+              "engine_busy_s": 0.002038,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2890284999994037,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.207303,
+              "engine_busy_s": 0.001341,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2859608999997363,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.216096,
+              "engine_busy_s": 0.001326,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.28637460000027204,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.88671875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.215904,
+              "engine_busy_s": 0.001536,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.29148869999971794,
+            "cpu_s": 0.0,
+            "peak_mib": 5.875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.216426,
+              "engine_busy_s": 0.001435,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.2790445999999065,
+            "cpu_s": 0.0625,
+            "peak_mib": 5.859375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.205386,
+              "engine_busy_s": 0.001423,
+              "engine_busy_ms_total": 1,
+              "worker_threads": 1
+            }
+          }
+        ],
+        "rust-8-threads": [
+          {
+            "process_wall_s": 0.2958984999995664,
+            "cpu_s": 0.046875,
+            "peak_mib": 6.015625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.216526,
+              "engine_busy_s": 0.003155,
+              "engine_busy_ms_total": 3,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2960438999998587,
+            "cpu_s": 0.0625,
+            "peak_mib": 6.01171875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.219147,
+              "engine_busy_s": 0.004562,
+              "engine_busy_ms_total": 4,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.31901550000020507,
+            "cpu_s": 0.03125,
+            "peak_mib": 6.0390625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.221791,
+              "engine_busy_s": 0.004604,
+              "engine_busy_ms_total": 4,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.28487459999996645,
+            "cpu_s": 0.0625,
+            "peak_mib": 6.0390625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.204827,
+              "engine_busy_s": 0.002489,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2864615999997113,
+            "cpu_s": 0.0625,
+            "peak_mib": 6.04296875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.218155,
+              "engine_busy_s": 0.003813,
+              "engine_busy_ms_total": 3,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2791161999994074,
+            "cpu_s": 0.0625,
+            "peak_mib": 6.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.207134,
+              "engine_busy_s": 0.002988,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2843079999993279,
+            "cpu_s": 0.03125,
+            "peak_mib": 6.02734375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.208794,
+              "engine_busy_s": 0.003165,
+              "engine_busy_ms_total": 3,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.28686259999994945,
+            "cpu_s": 0.046875,
+            "peak_mib": 6.0625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.216167,
+              "engine_busy_s": 0.002461,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2789745000000039,
+            "cpu_s": 0.03125,
+            "peak_mib": 6.0390625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.209056,
+              "engine_busy_s": 0.002417,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3075213000001895,
+            "cpu_s": 0.046875,
+            "peak_mib": 6.06640625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.214473,
+              "engine_busy_s": 0.003649,
+              "engine_busy_ms_total": 3,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.29419439999946917,
+            "cpu_s": 0.03125,
+            "peak_mib": 6.0546875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.218214,
+              "engine_busy_s": 0.00371,
+              "engine_busy_ms_total": 3,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2876154999994469,
+            "cpu_s": 0.046875,
+            "peak_mib": 6.0234375,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.214638,
+              "engine_busy_s": 0.004663,
+              "engine_busy_ms_total": 4,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.30054389999986597,
+            "cpu_s": 0.046875,
+            "peak_mib": 6.04296875,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.212436,
+              "engine_busy_s": 0.002002,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.2889875999999276,
+            "cpu_s": 0.0625,
+            "peak_mib": 6.03515625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.212589,
+              "engine_busy_s": 0.002941,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3062519000004613,
+            "cpu_s": 0.03125,
+            "peak_mib": 6.03515625,
+            "report": {
+              "impl": "rust",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.217502,
+              "engine_busy_s": 0.002737,
+              "engine_busy_ms_total": 2,
+              "worker_threads": 8
+            }
+          }
+        ],
+        "python": [
+          {
+            "process_wall_s": 0.7030903999993825,
+            "cpu_s": 0.4375,
+            "peak_mib": 26.484375,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.214494
+            }
+          },
+          {
+            "process_wall_s": 0.679281899999296,
+            "cpu_s": 0.40625,
+            "peak_mib": 26.62109375,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.222963
+            }
+          },
+          {
+            "process_wall_s": 0.8468081000000893,
+            "cpu_s": 0.53125,
+            "peak_mib": 26.6484375,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.222422
+            }
+          },
+          {
+            "process_wall_s": 0.7138993000007758,
+            "cpu_s": 0.5,
+            "peak_mib": 26.61328125,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.235803
+            }
+          },
+          {
+            "process_wall_s": 0.7183225999997376,
+            "cpu_s": 0.46875,
+            "peak_mib": 26.49609375,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.228022
+            }
+          },
+          {
+            "process_wall_s": 0.6860349999997197,
+            "cpu_s": 0.375,
+            "peak_mib": 26.66015625,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.224928
+            }
+          },
+          {
+            "process_wall_s": 0.6671444000003248,
+            "cpu_s": 0.375,
+            "peak_mib": 26.55078125,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.224382
+            }
+          },
+          {
+            "process_wall_s": 0.8553867000000537,
+            "cpu_s": 0.578125,
+            "peak_mib": 26.41015625,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.241242
+            }
+          },
+          {
+            "process_wall_s": 0.6888051999994786,
+            "cpu_s": 0.453125,
+            "peak_mib": 26.62890625,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.222641
+            }
+          },
+          {
+            "process_wall_s": 0.7210389000001669,
+            "cpu_s": 0.40625,
+            "peak_mib": 26.2421875,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.260214
+            }
+          },
+          {
+            "process_wall_s": 0.6961301999999705,
+            "cpu_s": 0.46875,
+            "peak_mib": 26.72265625,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.222717
+            }
+          },
+          {
+            "process_wall_s": 0.6972900000000664,
+            "cpu_s": 0.46875,
+            "peak_mib": 26.28125,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.224905
+            }
+          },
+          {
+            "process_wall_s": 0.8971358999997392,
+            "cpu_s": 0.515625,
+            "peak_mib": 26.625,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.220556
+            }
+          },
+          {
+            "process_wall_s": 0.8828570000005129,
+            "cpu_s": 0.5,
+            "peak_mib": 26.5390625,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.222381
+            }
+          },
+          {
+            "process_wall_s": 0.7307296999997561,
+            "cpu_s": 0.46875,
+            "peak_mib": 26.48046875,
+            "report": {
+              "impl": "python",
+              "promises": 500,
+              "resolved": 400,
+              "failed": 50,
+              "timed_out": 50,
+              "other": 0,
+              "status_updates": 1000,
+              "wall_s": 0.225548
+            }
+          }
+        ]
+      },
+      "raw_empty": {
+        "rust-1-thread": [
+          {
+            "process_wall_s": 0.08440169999994396,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07499770000049466,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.10102029999961815,
+            "cpu_s": 0.078125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07087859999955981,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07165720000011788,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07857609999973647,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.10922549999941111,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.0692088000005242,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07713349999994534,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.10396719999971538,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07349380000050587,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07542149999972025,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07646529999965423,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.0732399999997142,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.10546875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.16419370000039635,
+            "cpu_s": 0.09375,
+            "peak_mib": 5.10546875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 1.7e-05,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          }
+        ],
+        "rust-8-threads": [
+          {
+            "process_wall_s": 0.07281590000002325,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1484375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 1.4e-05,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.08010150000063732,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.140625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.09161970000059227,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1484375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 7e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.10861340000064956,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.11328125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07255820000045787,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07539259999975911,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.06990219999988767,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07139920000008715,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 9e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07727499999964493,
+            "cpu_s": 0.0625,
+            "peak_mib": 5.11328125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.09461759999976493,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.16796875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.0819167000008747,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.15625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07464289999916218,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.11328125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 7e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.13357209999958286,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.12890625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.12788020000061806,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.14453125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07699179999963235,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.16015625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          }
+        ],
+        "python": [
+          {
+            "process_wall_s": 0.4388728000003539,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.03515625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000111
+            }
+          },
+          {
+            "process_wall_s": 0.49778760000026523,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.01953125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000162
+            }
+          },
+          {
+            "process_wall_s": 0.4994445000002088,
+            "cpu_s": 0.40625,
+            "peak_mib": 24.84765625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000119
+            }
+          },
+          {
+            "process_wall_s": 0.508495999999468,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.89453125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.00012
+            }
+          },
+          {
+            "process_wall_s": 0.4577103999999963,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.03125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000117
+            }
+          },
+          {
+            "process_wall_s": 0.44816919999993843,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.9921875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000114
+            }
+          },
+          {
+            "process_wall_s": 0.49940390000028856,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.07421875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000163
+            }
+          },
+          {
+            "process_wall_s": 0.47442640000008396,
+            "cpu_s": 0.40625,
+            "peak_mib": 25.08203125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000118
+            }
+          },
+          {
+            "process_wall_s": 0.47588509999968664,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.98046875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000113
+            }
+          },
+          {
+            "process_wall_s": 0.5275839999994787,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.83203125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000154
+            }
+          },
+          {
+            "process_wall_s": 0.45894249999946624,
+            "cpu_s": 0.4375,
+            "peak_mib": 24.83203125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000119
+            }
+          },
+          {
+            "process_wall_s": 0.5518769000000248,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.96875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000115
+            }
+          },
+          {
+            "process_wall_s": 0.5265837000006286,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.98828125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000111
+            }
+          },
+          {
+            "process_wall_s": 0.4944184999994832,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.91796875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000154
+            }
+          },
+          {
+            "process_wall_s": 0.45947179999984655,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.7265625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000117
+            }
+          }
+        ]
+      }
+    },
+    "mixed": {
+      "params": {
+        "promises": 10000,
+        "think_ms": 50,
+        "deadline_ms": 200,
+        "slow_ms": 1000
+      },
+      "rows": [
+        {
+          "impl": "rust-1-thread",
+          "runs": 15,
+          "promises": 10000,
+          "workload_wall_s": 0.286412,
+          "cpu_s": 0.11249999999999999,
+          "cpu_total_s": 0.14895833333333333,
+          "startup_cpu_s": 0.036458333333333336,
+          "peak_mib": 22.66796875,
+          "promises_per_s": 34914.738209292904,
+          "cpu_us_per_promise": 11.249999999999998,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            }
+          ],
+          "engine_busy_s": 0.032905,
+          "reserved_cost_usd_per_million": 0.0005441828,
+          "attributed_cost_usd_per_million": 0.00020376804263000486,
+          "carbon_g_per_million": 0.008314501076933331,
+          "dynamic_carbon_g_per_million": 0.005039890625
+        },
+        {
+          "impl": "rust-8-threads",
+          "runs": 15,
+          "promises": 10000,
+          "workload_wall_s": 0.281517,
+          "cpu_s": 0.25,
+          "cpu_total_s": 0.2916666666666667,
+          "startup_cpu_s": 0.041666666666666664,
+          "peak_mib": 23.71484375,
+          "promises_per_s": 35521.833494957675,
+          "cpu_us_per_promise": 25.0,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            }
+          ],
+          "engine_busy_s": 0.064127
+        },
+        {
+          "impl": "python",
+          "runs": 15,
+          "promises": 10000,
+          "workload_wall_s": 0.833209,
+          "cpu_s": 0.5979166666666668,
+          "cpu_total_s": 1.0260416666666667,
+          "startup_cpu_s": 0.428125,
+          "peak_mib": 48.1875,
+          "promises_per_s": 12001.790667167541,
+          "cpu_us_per_promise": 59.79166666666668,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            },
+            {
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0
+            }
+          ],
+          "reserved_cost_usd_per_million": 0.0015830971000000001,
+          "attributed_cost_usd_per_million": 0.0010840918473999026,
+          "carbon_g_per_million": 0.03631234438441297,
+          "dynamic_carbon_g_per_million": 0.0267860853587963
+        }
+      ],
+      "raw": {
+        "rust-1-thread": [
+          {
+            "process_wall_s": 0.36214769999969576,
+            "cpu_s": 0.140625,
+            "peak_mib": 22.66796875,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.288112,
+              "engine_busy_s": 0.038679,
+              "engine_busy_ms_total": 38,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.43729179999991175,
+            "cpu_s": 0.15625,
+            "peak_mib": 21.828125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.314023,
+              "engine_busy_s": 0.043135,
+              "engine_busy_ms_total": 43,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.48539250000067113,
+            "cpu_s": 0.140625,
+            "peak_mib": 21.71875,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.307239,
+              "engine_busy_s": 0.039869,
+              "engine_busy_ms_total": 39,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.38651479999953153,
+            "cpu_s": 0.140625,
+            "peak_mib": 21.7578125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.298907,
+              "engine_busy_s": 0.032136,
+              "engine_busy_ms_total": 32,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.3347149000001082,
+            "cpu_s": 0.125,
+            "peak_mib": 24.20703125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.246208,
+              "engine_busy_s": 0.025642,
+              "engine_busy_ms_total": 25,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.37290549999943323,
+            "cpu_s": 0.140625,
+            "peak_mib": 20.390625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.295796,
+              "engine_busy_s": 0.040184,
+              "engine_busy_ms_total": 40,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.371679399999266,
+            "cpu_s": 0.171875,
+            "peak_mib": 22.78515625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.274228,
+              "engine_busy_s": 0.032502,
+              "engine_busy_ms_total": 32,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.34505020000051445,
+            "cpu_s": 0.1875,
+            "peak_mib": 24.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.26082,
+              "engine_busy_s": 0.027647,
+              "engine_busy_ms_total": 27,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.3714023000002271,
+            "cpu_s": 0.203125,
+            "peak_mib": 23.1484375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.275149,
+              "engine_busy_s": 0.033067,
+              "engine_busy_ms_total": 33,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.33031409999966854,
+            "cpu_s": 0.125,
+            "peak_mib": 24.17578125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.25502,
+              "engine_busy_s": 0.030311,
+              "engine_busy_ms_total": 30,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.42650119999962044,
+            "cpu_s": 0.171875,
+            "peak_mib": 19.8671875,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.316626,
+              "engine_busy_s": 0.039114,
+              "engine_busy_ms_total": 39,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.3619295999997121,
+            "cpu_s": 0.09375,
+            "peak_mib": 22.14453125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.282556,
+              "engine_busy_s": 0.032905,
+              "engine_busy_ms_total": 32,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.3835989999997764,
+            "cpu_s": 0.1875,
+            "peak_mib": 22.11328125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.299554,
+              "engine_busy_s": 0.036803,
+              "engine_busy_ms_total": 36,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.362124400000539,
+            "cpu_s": 0.140625,
+            "peak_mib": 23.1953125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.286412,
+              "engine_busy_s": 0.030907,
+              "engine_busy_ms_total": 30,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.40882330000022193,
+            "cpu_s": 0.109375,
+            "peak_mib": 24.0703125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.250455,
+              "engine_busy_s": 0.031884,
+              "engine_busy_ms_total": 31,
+              "worker_threads": 1
+            }
+          }
+        ],
+        "rust-8-threads": [
+          {
+            "process_wall_s": 0.3377866000000722,
+            "cpu_s": 0.296875,
+            "peak_mib": 24.3359375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.260905,
+              "engine_busy_s": 0.058926,
+              "engine_busy_ms_total": 58,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.43696229999932257,
+            "cpu_s": 0.234375,
+            "peak_mib": 19.94140625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.349725,
+              "engine_busy_s": 0.093167,
+              "engine_busy_ms_total": 93,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.4590494000003673,
+            "cpu_s": 0.375,
+            "peak_mib": 23.4609375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.301651,
+              "engine_busy_s": 0.062418,
+              "engine_busy_ms_total": 62,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3362403000000995,
+            "cpu_s": 0.25,
+            "peak_mib": 24.34375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.259665,
+              "engine_busy_s": 0.067076,
+              "engine_busy_ms_total": 67,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.5029821999996784,
+            "cpu_s": 0.265625,
+            "peak_mib": 23.19140625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.332955,
+              "engine_busy_s": 0.055822,
+              "engine_busy_ms_total": 55,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.4164673999994193,
+            "cpu_s": 0.171875,
+            "peak_mib": 23.76953125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.307748,
+              "engine_busy_s": 0.067734,
+              "engine_busy_ms_total": 67,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3683530999996947,
+            "cpu_s": 0.25,
+            "peak_mib": 23.71484375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.284762,
+              "engine_busy_s": 0.096382,
+              "engine_busy_ms_total": 96,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.353878299999451,
+            "cpu_s": 0.46875,
+            "peak_mib": 24.40234375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.270564,
+              "engine_busy_s": 0.070476,
+              "engine_busy_ms_total": 70,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3604742999996233,
+            "cpu_s": 0.296875,
+            "peak_mib": 23.72265625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.280214,
+              "engine_busy_s": 0.059282,
+              "engine_busy_ms_total": 59,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3551441999998133,
+            "cpu_s": 0.3125,
+            "peak_mib": 24.1015625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.274063,
+              "engine_busy_s": 0.063689,
+              "engine_busy_ms_total": 63,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.35851909999928466,
+            "cpu_s": 0.3125,
+            "peak_mib": 22.81640625,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.281517,
+              "engine_busy_s": 0.058928,
+              "engine_busy_ms_total": 58,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3891814999997223,
+            "cpu_s": 0.375,
+            "peak_mib": 22.88671875,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.311902,
+              "engine_busy_s": 0.076225,
+              "engine_busy_ms_total": 76,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3522023999994417,
+            "cpu_s": 0.25,
+            "peak_mib": 23.83203125,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.27338,
+              "engine_busy_s": 0.064127,
+              "engine_busy_ms_total": 64,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.45579709999947227,
+            "cpu_s": 0.234375,
+            "peak_mib": 19.37109375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.362366,
+              "engine_busy_s": 0.087266,
+              "engine_busy_ms_total": 87,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.36060770000040065,
+            "cpu_s": 0.28125,
+            "peak_mib": 23.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.279878,
+              "engine_busy_s": 0.057385,
+              "engine_busy_ms_total": 57,
+              "worker_threads": 8
+            }
+          }
+        ],
+        "python": [
+          {
+            "process_wall_s": 1.3026208000001134,
+            "cpu_s": 0.984375,
+            "peak_mib": 48.609375,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.798919
+            }
+          },
+          {
+            "process_wall_s": 1.5189434999992955,
+            "cpu_s": 1.03125,
+            "peak_mib": 47.9609375,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 1.005199
+            }
+          },
+          {
+            "process_wall_s": 1.3087445999999545,
+            "cpu_s": 0.984375,
+            "peak_mib": 49.2421875,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.782495
+            }
+          },
+          {
+            "process_wall_s": 1.2719630999999936,
+            "cpu_s": 0.96875,
+            "peak_mib": 48.37890625,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.751504
+            }
+          },
+          {
+            "process_wall_s": 1.6010151000000405,
+            "cpu_s": 1.078125,
+            "peak_mib": 48.03515625,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.83946
+            }
+          },
+          {
+            "process_wall_s": 1.2754184000004898,
+            "cpu_s": 1.046875,
+            "peak_mib": 47.9609375,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.833209
+            }
+          },
+          {
+            "process_wall_s": 1.3558861000001343,
+            "cpu_s": 0.984375,
+            "peak_mib": 47.8203125,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.833945
+            }
+          },
+          {
+            "process_wall_s": 1.3677677999994557,
+            "cpu_s": 0.953125,
+            "peak_mib": 48.2421875,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.885528
+            }
+          },
+          {
+            "process_wall_s": 1.3845596999999543,
+            "cpu_s": 1.109375,
+            "peak_mib": 47.984375,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.846221
+            }
+          },
+          {
+            "process_wall_s": 1.338786400000572,
+            "cpu_s": 1.078125,
+            "peak_mib": 48.1875,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.847806
+            }
+          },
+          {
+            "process_wall_s": 1.2856464000005872,
+            "cpu_s": 1.046875,
+            "peak_mib": 47.55859375,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.784881
+            }
+          },
+          {
+            "process_wall_s": 1.4548065999997561,
+            "cpu_s": 1.046875,
+            "peak_mib": 48.34765625,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.864253
+            }
+          },
+          {
+            "process_wall_s": 1.3145661999997174,
+            "cpu_s": 0.953125,
+            "peak_mib": 48.234375,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.75469
+            }
+          },
+          {
+            "process_wall_s": 1.287472600000001,
+            "cpu_s": 1.046875,
+            "peak_mib": 47.6796875,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.816323
+            }
+          },
+          {
+            "process_wall_s": 1.384046500000295,
+            "cpu_s": 1.078125,
+            "peak_mib": 48.6953125,
+            "report": {
+              "impl": "python",
+              "promises": 10000,
+              "resolved": 8000,
+              "failed": 1000,
+              "timed_out": 1000,
+              "other": 0,
+              "status_updates": 20000,
+              "wall_s": 0.805373
+            }
+          }
+        ]
+      },
+      "raw_empty": {
+        "rust-1-thread": [
+          {
+            "process_wall_s": 0.0688970999999583,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.09350309999990714,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.27886800000032963,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.06889499999942927,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07841089999965334,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.10546875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.06882920000043669,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.11328125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.06804689999989932,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07346289999986766,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07401079999999638,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12890625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.06976549999944837,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.09062909999920521,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07454899999993359,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.10546875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.06806390000019746,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07232329999987996,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07942060000004858,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.10546875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          }
+        ],
+        "rust-8-threads": [
+          {
+            "process_wall_s": 0.07510230000025331,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.11328125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07628209999984392,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1015625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.0846084000004339,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.17578125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07639509999989968,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.15234375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.3488676000006308,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.0706387000000177,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07355740000002697,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.0746538999992481,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.10546875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 1e-05,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07089120000000548,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.16015625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07812259999991511,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.140625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07350920000044425,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.15625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 7e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07465400000000955,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07209849999981088,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.15625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07571359999928973,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.13671875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07730739999988145,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.12890625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 8e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          }
+        ],
+        "python": [
+          {
+            "process_wall_s": 0.591369400000076,
+            "cpu_s": 0.46875,
+            "peak_mib": 24.90234375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000117
+            }
+          },
+          {
+            "process_wall_s": 0.8093541999996887,
+            "cpu_s": 0.5,
+            "peak_mib": 24.8671875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000122
+            }
+          },
+          {
+            "process_wall_s": 0.5183235000004061,
+            "cpu_s": 0.453125,
+            "peak_mib": 25.015625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000117
+            }
+          },
+          {
+            "process_wall_s": 0.4990101000003051,
+            "cpu_s": 0.375,
+            "peak_mib": 24.875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.00023
+            }
+          },
+          {
+            "process_wall_s": 0.46190050000041083,
+            "cpu_s": 0.40625,
+            "peak_mib": 25.04296875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000117
+            }
+          },
+          {
+            "process_wall_s": 0.47437469999931636,
+            "cpu_s": 0.390625,
+            "peak_mib": 25.01171875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000111
+            }
+          },
+          {
+            "process_wall_s": 0.4723114999997051,
+            "cpu_s": 0.40625,
+            "peak_mib": 24.87109375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000133
+            }
+          },
+          {
+            "process_wall_s": 0.6535869999997885,
+            "cpu_s": 0.484375,
+            "peak_mib": 25.046875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000119
+            }
+          },
+          {
+            "process_wall_s": 0.46203849999983504,
+            "cpu_s": 0.40625,
+            "peak_mib": 25.0390625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000117
+            }
+          },
+          {
+            "process_wall_s": 0.4637504000002082,
+            "cpu_s": 0.40625,
+            "peak_mib": 24.9609375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000118
+            }
+          },
+          {
+            "process_wall_s": 0.5152245999997831,
+            "cpu_s": 0.40625,
+            "peak_mib": 24.9375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000121
+            }
+          },
+          {
+            "process_wall_s": 0.4678690999999162,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.859375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000195
+            }
+          },
+          {
+            "process_wall_s": 0.44243249999999534,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.94140625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000223
+            }
+          },
+          {
+            "process_wall_s": 0.5746423000000505,
+            "cpu_s": 0.390625,
+            "peak_mib": 24.91015625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000125
+            }
+          },
+          {
+            "process_wall_s": 0.4673194000006333,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.09765625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.00013
+            }
+          }
+        ]
+      }
+    },
+    "engine-bound": {
+      "params": {
+        "promises": 50000,
+        "think_ms": 0,
+        "deadline_ms": 250,
+        "slow_ms": 1000
+      },
+      "rows": [
+        {
+          "impl": "rust-1-thread",
+          "runs": 15,
+          "promises": 50000,
+          "workload_wall_s": 0.655488,
+          "cpu_s": 0.5125000000000001,
+          "cpu_total_s": 0.55625,
+          "startup_cpu_s": 0.04375,
+          "peak_mib": 51.51953125,
+          "promises_per_s": 76279.04706112087,
+          "cpu_us_per_promise": 10.250000000000002,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            }
+          ],
+          "engine_busy_s": 0.146389,
+          "reserved_cost_usd_per_million": 0.00024908544,
+          "attributed_cost_usd_per_million": 0.00018581915759765627,
+          "carbon_g_per_million": 0.006090767612502223,
+          "dynamic_carbon_g_per_million": 0.004591900347222223
+        },
+        {
+          "impl": "rust-8-threads",
+          "runs": 15,
+          "promises": 50000,
+          "workload_wall_s": 0.810933,
+          "cpu_s": 1.09375,
+          "cpu_total_s": 1.1375,
+          "startup_cpu_s": 0.04375,
+          "peak_mib": 52.6328125,
+          "promises_per_s": 61657.3749002692,
+          "cpu_us_per_promise": 21.875,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            }
+          ],
+          "engine_busy_s": 0.383539
+        },
+        {
+          "impl": "python",
+          "runs": 15,
+          "promises": 50000,
+          "workload_wall_s": 3.108408,
+          "cpu_s": 2.6208333333333336,
+          "cpu_total_s": 3.046875,
+          "startup_cpu_s": 0.42604166666666665,
+          "peak_mib": 119.46484375,
+          "promises_per_s": 16085.404490015468,
+          "cpu_us_per_promise": 52.41666666666667,
+          "counts_ok": true,
+          "counts_seen": [
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            },
+            {
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0
+            }
+          ],
+          "reserved_cost_usd_per_million": 0.00118119504,
+          "attributed_cost_usd_per_million": 0.000958005682657471,
+          "carbon_g_per_million": 0.030589977490665186,
+          "dynamic_carbon_g_per_million": 0.023482157060185187
+        }
+      ],
+      "raw": {
+        "rust-1-thread": [
+          {
+            "process_wall_s": 0.8353434000000561,
+            "cpu_s": 0.53125,
+            "peak_mib": 51.46484375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.70752,
+              "engine_busy_s": 0.157414,
+              "engine_busy_ms_total": 157,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.6889547000000675,
+            "cpu_s": 0.546875,
+            "peak_mib": 52.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.583635,
+              "engine_busy_s": 0.136104,
+              "engine_busy_ms_total": 136,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.8222565999994913,
+            "cpu_s": 0.515625,
+            "peak_mib": 51.32421875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.71058,
+              "engine_busy_s": 0.155546,
+              "engine_busy_ms_total": 155,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7381373999996867,
+            "cpu_s": 0.5625,
+            "peak_mib": 51.6328125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.63234,
+              "engine_busy_s": 0.143645,
+              "engine_busy_ms_total": 143,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.9702463000003263,
+            "cpu_s": 0.609375,
+            "peak_mib": 50.4375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.847803,
+              "engine_busy_s": 0.194452,
+              "engine_busy_ms_total": 194,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7642108999998527,
+            "cpu_s": 0.515625,
+            "peak_mib": 51.31640625,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.651231,
+              "engine_busy_s": 0.146433,
+              "engine_busy_ms_total": 146,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7692317000000912,
+            "cpu_s": 0.5625,
+            "peak_mib": 51.3359375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.666739,
+              "engine_busy_s": 0.146389,
+              "engine_busy_ms_total": 146,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7762951999993675,
+            "cpu_s": 0.5,
+            "peak_mib": 51.58984375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.655488,
+              "engine_busy_s": 0.139868,
+              "engine_busy_ms_total": 139,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7282198000002609,
+            "cpu_s": 0.484375,
+            "peak_mib": 51.51953125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.621904,
+              "engine_busy_s": 0.140837,
+              "engine_busy_ms_total": 140,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7645628000000215,
+            "cpu_s": 0.5,
+            "peak_mib": 51.27734375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.655952,
+              "engine_busy_s": 0.147726,
+              "engine_busy_ms_total": 147,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7845674000000145,
+            "cpu_s": 0.59375,
+            "peak_mib": 51.578125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.672606,
+              "engine_busy_s": 0.150816,
+              "engine_busy_ms_total": 150,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.8310933000002478,
+            "cpu_s": 0.75,
+            "peak_mib": 51.20703125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.713568,
+              "engine_busy_s": 0.1543,
+              "engine_busy_ms_total": 154,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7461413000000903,
+            "cpu_s": 0.609375,
+            "peak_mib": 51.82421875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.642739,
+              "engine_busy_s": 0.140331,
+              "engine_busy_ms_total": 140,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.673355600000832,
+            "cpu_s": 0.53125,
+            "peak_mib": 52.1796875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.557512,
+              "engine_busy_s": 0.128982,
+              "engine_busy_ms_total": 128,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.7561580999999933,
+            "cpu_s": 0.53125,
+            "peak_mib": 51.546875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.645133,
+              "engine_busy_s": 0.144739,
+              "engine_busy_ms_total": 144,
+              "worker_threads": 1
+            }
+          }
+        ],
+        "rust-8-threads": [
+          {
+            "process_wall_s": 0.9214310999996087,
+            "cpu_s": 1.046875,
+            "peak_mib": 52.890625,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.810933,
+              "engine_busy_s": 0.402831,
+              "engine_busy_ms_total": 402,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 1.0598049000000174,
+            "cpu_s": 0.984375,
+            "peak_mib": 53.20703125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.937746,
+              "engine_busy_s": 0.394453,
+              "engine_busy_ms_total": 394,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 1.1104887000001327,
+            "cpu_s": 1.203125,
+            "peak_mib": 51.79296875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 1.003473,
+              "engine_busy_s": 0.415273,
+              "engine_busy_ms_total": 415,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.9176520999999411,
+            "cpu_s": 0.96875,
+            "peak_mib": 52.6328125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.781263,
+              "engine_busy_s": 0.328474,
+              "engine_busy_ms_total": 328,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.9280723000001672,
+            "cpu_s": 1.234375,
+            "peak_mib": 52.30078125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.811883,
+              "engine_busy_s": 0.389005,
+              "engine_busy_ms_total": 389,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.8365375000003041,
+            "cpu_s": 0.90625,
+            "peak_mib": 53.16015625,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.714104,
+              "engine_busy_s": 0.354201,
+              "engine_busy_ms_total": 354,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 1.0171743999999308,
+            "cpu_s": 1.0625,
+            "peak_mib": 52.98828125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.901223,
+              "engine_busy_s": 0.383539,
+              "engine_busy_ms_total": 383,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 1.2185241999995924,
+            "cpu_s": 1.21875,
+            "peak_mib": 51.125,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 1.069671,
+              "engine_busy_s": 0.428109,
+              "engine_busy_ms_total": 428,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.9066640000000916,
+            "cpu_s": 1.0625,
+            "peak_mib": 52.41796875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.79074,
+              "engine_busy_s": 0.378773,
+              "engine_busy_ms_total": 378,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.8487993999997343,
+            "cpu_s": 1.078125,
+            "peak_mib": 52.8515625,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.724057,
+              "engine_busy_s": 0.353756,
+              "engine_busy_ms_total": 353,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.8062951000001704,
+            "cpu_s": 1.109375,
+            "peak_mib": 53.09375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.707166,
+              "engine_busy_s": 0.337451,
+              "engine_busy_ms_total": 337,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 1.1467984000000797,
+            "cpu_s": 1.140625,
+            "peak_mib": 51.6640625,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 1.044335,
+              "engine_busy_s": 0.479678,
+              "engine_busy_ms_total": 479,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 1.4163985000004686,
+            "cpu_s": 1.265625,
+            "peak_mib": 50.91796875,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 1.30567,
+              "engine_busy_s": 0.461405,
+              "engine_busy_ms_total": 461,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.9390843000001041,
+            "cpu_s": 1.453125,
+            "peak_mib": 52.84375,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.786907,
+              "engine_busy_s": 0.380555,
+              "engine_busy_ms_total": 380,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.93526219999967,
+            "cpu_s": 1.328125,
+            "peak_mib": 52.6015625,
+            "report": {
+              "impl": "rust",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 0.797217,
+              "engine_busy_s": 0.377388,
+              "engine_busy_ms_total": 377,
+              "worker_threads": 8
+            }
+          }
+        ],
+        "python": [
+          {
+            "process_wall_s": 3.6193915999992896,
+            "cpu_s": 3.046875,
+            "peak_mib": 119.015625,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.108408
+            }
+          },
+          {
+            "process_wall_s": 3.5139878999998473,
+            "cpu_s": 2.9375,
+            "peak_mib": 119.0078125,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.001501
+            }
+          },
+          {
+            "process_wall_s": 3.8725257999994938,
+            "cpu_s": 3.046875,
+            "peak_mib": 118.296875,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.354372
+            }
+          },
+          {
+            "process_wall_s": 3.7092837999998665,
+            "cpu_s": 3.0,
+            "peak_mib": 119.75390625,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.125461
+            }
+          },
+          {
+            "process_wall_s": 3.4405845999999656,
+            "cpu_s": 3.09375,
+            "peak_mib": 119.46875,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 2.901799
+            }
+          },
+          {
+            "process_wall_s": 4.051279300000715,
+            "cpu_s": 3.078125,
+            "peak_mib": 119.0625,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.538316
+            }
+          },
+          {
+            "process_wall_s": 4.091323999999986,
+            "cpu_s": 2.921875,
+            "peak_mib": 118.9296875,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.518209
+            }
+          },
+          {
+            "process_wall_s": 3.713609699999324,
+            "cpu_s": 3.09375,
+            "peak_mib": 119.9609375,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.089092
+            }
+          },
+          {
+            "process_wall_s": 3.554644900000312,
+            "cpu_s": 2.984375,
+            "peak_mib": 119.84375,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 2.97188
+            }
+          },
+          {
+            "process_wall_s": 3.5919518999999127,
+            "cpu_s": 3.140625,
+            "peak_mib": 119.5703125,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.04384
+            }
+          },
+          {
+            "process_wall_s": 3.598400699999729,
+            "cpu_s": 2.984375,
+            "peak_mib": 119.46484375,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.107702
+            }
+          },
+          {
+            "process_wall_s": 3.5256036000000677,
+            "cpu_s": 3.046875,
+            "peak_mib": 119.01171875,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 2.984883
+            }
+          },
+          {
+            "process_wall_s": 3.7136551000003237,
+            "cpu_s": 3.125,
+            "peak_mib": 119.8359375,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.134745
+            }
+          },
+          {
+            "process_wall_s": 3.9389426000007006,
+            "cpu_s": 3.15625,
+            "peak_mib": 119.015625,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.376084
+            }
+          },
+          {
+            "process_wall_s": 3.7139102000001003,
+            "cpu_s": 3.046875,
+            "peak_mib": 119.67578125,
+            "report": {
+              "impl": "python",
+              "promises": 50000,
+              "resolved": 40000,
+              "failed": 5000,
+              "timed_out": 5000,
+              "other": 0,
+              "status_updates": 100000,
+              "wall_s": 3.158675
+            }
+          }
+        ]
+      },
+      "raw_empty": {
+        "rust-1-thread": [
+          {
+            "process_wall_s": 0.0836448999998538,
+            "cpu_s": 0.0625,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.06663170000047103,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07199270000000979,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.0741264999996929,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07131200000003446,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07316699999955745,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1015625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07241100000010192,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.09622930000023189,
+            "cpu_s": 0.078125,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.08663940000042203,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.10618090000025404,
+            "cpu_s": 0.0625,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07367509999949107,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07128499999998894,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.12890625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.07019239999954152,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.08831989999998768,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          },
+          {
+            "process_wall_s": 0.0720578000000387,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 1
+            }
+          }
+        ],
+        "rust-8-threads": [
+          {
+            "process_wall_s": 0.07935079999970185,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.0898243999999977,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07433469999978115,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.16015625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 8e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.08151019999968412,
+            "cpu_s": 0.0625,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 8e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07405370000014955,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.08805299999949057,
+            "cpu_s": 0.0625,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 8e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07553030000053695,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.12890625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 6e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.10185739999997168,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.140625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 4e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.09096599999975297,
+            "cpu_s": 0.015625,
+            "peak_mib": 5.140625,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07504770000014105,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 8e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.08938000000034663,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.09256819999973231,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.1484375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.08139420000043174,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.12109375,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.07701660000020638,
+            "cpu_s": 0.03125,
+            "peak_mib": 5.1171875,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          },
+          {
+            "process_wall_s": 0.08308339999985037,
+            "cpu_s": 0.046875,
+            "peak_mib": 5.14453125,
+            "report": {
+              "impl": "rust",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 5e-06,
+              "engine_busy_s": 0.0,
+              "engine_busy_ms_total": 0,
+              "worker_threads": 8
+            }
+          }
+        ],
+        "python": [
+          {
+            "process_wall_s": 0.5074509000005492,
+            "cpu_s": 0.4375,
+            "peak_mib": 25.00390625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000115
+            }
+          },
+          {
+            "process_wall_s": 0.46863260000009177,
+            "cpu_s": 0.4375,
+            "peak_mib": 24.98046875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000116
+            }
+          },
+          {
+            "process_wall_s": 0.4631690999995044,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.9296875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000116
+            }
+          },
+          {
+            "process_wall_s": 0.45724350000000413,
+            "cpu_s": 0.453125,
+            "peak_mib": 25.04296875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000119
+            }
+          },
+          {
+            "process_wall_s": 0.5058177999999316,
+            "cpu_s": 0.375,
+            "peak_mib": 24.87109375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000125
+            }
+          },
+          {
+            "process_wall_s": 0.5466384000001199,
+            "cpu_s": 0.40625,
+            "peak_mib": 24.89453125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000118
+            }
+          },
+          {
+            "process_wall_s": 0.4648429999997461,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.85546875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000159
+            }
+          },
+          {
+            "process_wall_s": 0.5492948000000979,
+            "cpu_s": 0.453125,
+            "peak_mib": 24.8515625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000112
+            }
+          },
+          {
+            "process_wall_s": 0.5674015000004147,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.99609375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000114
+            }
+          },
+          {
+            "process_wall_s": 0.4986297999994349,
+            "cpu_s": 0.421875,
+            "peak_mib": 24.953125,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000154
+            }
+          },
+          {
+            "process_wall_s": 0.48992770000040764,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.0234375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000125
+            }
+          },
+          {
+            "process_wall_s": 0.48350029999983235,
+            "cpu_s": 0.421875,
+            "peak_mib": 25.0390625,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000118
+            }
+          },
+          {
+            "process_wall_s": 0.4920908000003692,
+            "cpu_s": 0.375,
+            "peak_mib": 24.91796875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000115
+            }
+          },
+          {
+            "process_wall_s": 0.4925348999995549,
+            "cpu_s": 0.453125,
+            "peak_mib": 25.046875,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000115
+            }
+          },
+          {
+            "process_wall_s": 0.5527080000001661,
+            "cpu_s": 0.4375,
+            "peak_mib": 25.09375,
+            "report": {
+              "impl": "python",
+              "promises": 0,
+              "resolved": 0,
+              "failed": 0,
+              "timed_out": 0,
+              "other": 0,
+              "status_updates": 0,
+              "wall_s": 0.000116
+            }
+          }
+        ]
+      }
+    }
+  }
+}

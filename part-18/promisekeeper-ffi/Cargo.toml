@@ -1,0 +1,27 @@
+[package]
+name = "promisekeeper-ffi"
+description = "Part 16: a safe Rust wrapper over a C tool library (bindgen bindings, one thin unsafe layer) that plugs into the engine as an Agent"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[features]
+# Regenerate bindings from c/pk_tools.h with bindgen. Needs libclang (set LIBCLANG_PATH).
+# Without it the committed src/bindings.rs is used and no libclang is required.
+regenerate-bindings = ["dep:bindgen"]
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "time", "sync"] }
+
+[build-dependencies]
+cc = "1"
+bindgen = { version = "0.73", optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync"] }
+
+[[bin]]
+name = "pk-ffi-demo"
+path = "src/bin/pk-ffi-demo.rs"

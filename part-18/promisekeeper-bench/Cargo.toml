@@ -1,0 +1,21 @@
+[package]
+name = "promisekeeper-bench"
+description = "Part 18: resource accounting, the cost and carbon model, and the pk-bench workload"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "promisekeeper_bench"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pk-bench"
+path = "src/main.rs"
+
+[dependencies]
+promisekeeper = { path = "../promisekeeper" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync"] }
